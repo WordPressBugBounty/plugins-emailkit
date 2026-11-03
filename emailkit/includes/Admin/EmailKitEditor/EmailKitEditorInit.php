@@ -60,6 +60,54 @@ class EmailKitEditorInit
                 }
             }
         }
+
+        // Remove Blocksy theme/plugin hooks that conflict with the EmailKit editor
+        if ( get_template() == 'blocksy' ) {
+            // Remove WordPress custom CSS and global styles that Blocksy overrides with its own typography
+            remove_action( 'wp_head', 'wp_custom_css_cb', 101 );
+            remove_action( 'wp_enqueue_scripts', 'wp_enqueue_global_styles' );
+            remove_action( 'wp_footer', 'wp_enqueue_global_styles', 1 );
+            if ( function_exists( 'blocksy_manager' ) ) {
+                remove_action( 'wp_enqueue_scripts', [ blocksy_manager(), 'enqueue_scripts' ], 10 );
+            }
+
+            // Remove Blocksy closures from wp_head and wp_footer to prevent inline CSS/JS output
+            global $wp_filter;
+            foreach ( [ 'wp_head', 'wp_footer', 'wp_enqueue_scripts', 'wp_print_scripts', 'wp_print_styles' ] as $hook_name ) {
+                if ( ! isset( $wp_filter[ $hook_name ] ) ) {
+                    continue;
+                }
+                foreach ( $wp_filter[ $hook_name ]->callbacks as $priority => $callbacks ) {
+                    foreach ( $callbacks as $key => $callback ) {
+                        $func = $callback['function'];
+                        $is_blocksy = false;
+
+                        if ( is_array( $func ) && is_object( $func[0] ) ) {
+                            $class_name = get_class( $func[0] );
+                            if ( strpos( $class_name, 'Blocksy' ) !== false || strpos( $class_name, 'blocksy' ) !== false ) {
+                                $is_blocksy = true;
+                            }
+                        }
+                        if ( ! $is_blocksy && $func instanceof \Closure ) {
+                            try {
+                                $ref = new \ReflectionFunction( $func );
+                                $file = $ref->getFileName();
+                                if ( $file && strpos( $file, 'blocksy' ) !== false ) {
+                                    $is_blocksy = true;
+                                }
+                            } catch ( \Exception $e ) {
+                                // skip
+                            }
+                        }
+
+                        if ( $is_blocksy ) {
+                            unset( $wp_filter[ $hook_name ]->callbacks[ $priority ][ $key ] );
+                        }
+                    }
+                }
+            }
+        }
+
         ?>
         <!DOCTYPE html>
         <html>

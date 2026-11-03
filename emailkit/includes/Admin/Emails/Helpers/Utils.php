@@ -131,10 +131,17 @@ class Utils
                 'title' => array(),
                 'style' => array(),
             ),
+            'font'                          => array(
+                'color' => array(),
+                'face'  => array(),
+                'size'  => array(),
+                'style' => array(),
+            ),
             'span'                          => array(
                 'class' => array(),
                 'title' => array(),
                 'style' => array(),
+                'data-shortcode' => array(),
             ),
             'iframe'                        => array(
                 'width'       => array(),
@@ -170,6 +177,13 @@ class Utils
             ),
             'td'  => array(
                 'class' => array(),
+                'style' => array(),
+                'align' => array(),
+                'valign' => array(),
+                'width' => array(),
+                'height' => array(),
+                'colspan' => array(),
+                'rowspan' => array(),
             ),
             'th'                            => array(),
             'colgroup'                      => array(),
@@ -245,8 +259,8 @@ class Utils
             $shortcode = $match[1]; // Content inside the data-shortcode attribute
             $oldContent = $match[2]; // Content inside the span tag
 
-            // replaceing the shortcode 
-            $replacement = '<span>{{' . $shortcode . '}}</span>';
+            // replaceing the shortcode
+            $replacement = '<span data-shortcode="{{' . $shortcode . '}}">{{' . $shortcode . '}}</span>';
             $input = str_replace($match[0], $replacement, $input);
         }
         

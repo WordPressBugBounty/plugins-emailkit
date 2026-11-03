@@ -15,7 +15,7 @@ class EmailKitHooks {
     public function replace($input){
 
         // Define the regular expression pattern
-        $pattern = '/<span data-shortcode="{{([\w]+)}}">([\w]+)<\/span>/';
+        $pattern = '/<span data-shortcode="{{([\w]+)}}">([\s\S]*?)<\/span>/';
 
         // Use preg_match_all to find all matches in the input
         preg_match_all($pattern, $input, $matches, PREG_SET_ORDER);

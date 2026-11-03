@@ -3,6 +3,46 @@ jQuery(document).ready(function ($) {
 
     //Getting the localize script data
     var {emailkit_pro_status} = emailkit;
+    var { __, _n, sprintf } = wp.i18n;
+
+    // Translatable Select2 UI strings (https://select2.org/i18n)
+    var select2Language = {
+        errorLoading: function () {
+            return __('The results could not be loaded.', 'emailkit');
+        },
+        inputTooLong: function (args) {
+            var overChars = args.input.length - args.maximum;
+            /* translators: %d: number of characters to delete. */
+            return sprintf(_n('Please delete %d character', 'Please delete %d characters', overChars, 'emailkit'), overChars);
+        },
+        inputTooShort: function (args) {
+            var remainingChars = args.minimum - args.input.length;
+            /* translators: %d: number of additional characters required. */
+            return sprintf(_n('Please enter %d or more character', 'Please enter %d or more characters', remainingChars, 'emailkit'), remainingChars);
+        },
+        loadingMore: function () {
+            return __('Loading more results…', 'emailkit');
+        },
+        maximumSelected: function (args) {
+            /* translators: %d: maximum number of items that can be selected. */
+            return sprintf(_n('You can only select %d item', 'You can only select %d items', args.maximum, 'emailkit'), args.maximum);
+        },
+        noResults: function () {
+            return __('No results found', 'emailkit');
+        },
+        searching: function () {
+            return __('Searching…', 'emailkit');
+        },
+        removeAllItems: function () {
+            return __('Remove all items', 'emailkit');
+        },
+        removeItem: function () {
+            return __('Remove item', 'emailkit');
+        },
+        search: function () {
+            return __('Search', 'emailkit');
+        }
+    };
 
     // Frequently used elements
     var emailkitTemplateLists = $('.emailkit-template-item');
@@ -36,13 +76,14 @@ jQuery(document).ready(function ($) {
     templateTypeDropdown.select2({
         dropdownParent: newFormModal,
         width: '95%',
-        placeholder: "Select email type",
-        containerCssClass: 'custom-dropdown'
+        placeholder: __('Select email type', 'emailkit'),
+        containerCssClass: 'custom-dropdown',
+        language: select2Language
     });
 
 
     templateTypeDropdown.on('select2:open', function (e) {
-        $('input.select2-search__field').prop('placeholder', 'Search...');
+        $('input.select2-search__field').prop('placeholder', __('Search...', 'emailkit'));
         $('.select2-container').addClass('emailkit-template-type-dropdown');
 
         let inputField = $('.emailkit-template-type-dropdown .select2-search__field');
@@ -51,7 +92,7 @@ jQuery(document).ready(function ($) {
             if(value !== '') {
                 let searchList = $('#select2-emailkit-add-new-email__template-type-results li')[0];
                 let searchListText = searchList.innerText;
-                if(searchListText !== 'Select Template') {
+                if(searchListText !== __('Select Template', 'emailkit')) {
                     $('.select2-container').removeClass('emailkit-disable-first-item');
                 }
             } else {
@@ -76,13 +117,14 @@ jQuery(document).ready(function ($) {
     emailTypeDropdown.select2({
         dropdownParent: newFormModal,
         width: '95%',
-        placeholder: "Select email type",
-        containerCssClass: 'custom-dropdown'
+        placeholder: __('Select email type', 'emailkit'),
+        containerCssClass: 'custom-dropdown',
+        language: select2Language
     });
 
 
     emailTypeDropdown.on('select2:open', function (e) {
-        $('input.select2-search__field').prop('placeholder', 'Search...');
+        $('input.select2-search__field').prop('placeholder', __('Search...', 'emailkit'));
         $('.select2-container').addClass('emailkit-email-type-dropdown');
         setTimeout(function() {
             // Find the search input within the dropdown and blur it
@@ -105,13 +147,13 @@ jQuery(document).ready(function ($) {
         var selectedTemplateType = templateTypeDropdown.val();
 
         if (!selectedEmailType) {
-            handleValidationFailure('Please select email type');
+            handleValidationFailure(__('Please select email type', 'emailkit'));
             e.preventDefault();
             return;
         }
 
         if (!selectedTemplateType || selectedTemplateType === 'Select Template') {
-            handleValidationFailure('Please select template type');
+            handleValidationFailure(__('Please select template type', 'emailkit'));
             e.preventDefault();
             return;
         }
@@ -163,7 +205,7 @@ jQuery(document).ready(function ($) {
                     console.log('Status Text: ' + textStatus);
                     console.log('Error Thrown: ' + errorThrown);
                     // $('.emailkit-open-new-form-editor-modal').attr('disabled',false);
-                    $('#emailkitproOverlay .content').html('Something went wrong');
+                    $('#emailkitproOverlay .content').text(__('Something went wrong', 'emailkit'));
                 }
             });
         
@@ -312,6 +354,18 @@ jQuery(document).ready(function ($) {
         $('#message').css('display', 'block');
     }
 
+    // Function to show the "missing dependency plugin" notice
+    function renderMissingPluginNotice(needPlugin) {
+        // needPlugin.label is escaped server-side (esc_html__), so it is kept as HTML
+        var link = $('<a class="emailkit_missing_plugin" target="_blank"></a>')
+            .attr('href', needPlugin.url)
+            .html(needPlugin.label + ' <span class="dashicons dashicons-admin-plugins"></span>');
+        var message = $('<p></p>')
+            .text(__("Looks like you've forgot to", 'emailkit'))
+            .append('<br>', link);
+        emailkitWrapper.html($('<div><br></div>').append(message));
+    }
+
     // Function to show notice
     function showNotice(message) {
         notice.text(message);
@@ -325,8 +379,9 @@ jQuery(document).ready(function ($) {
         templateTypeDropdown.empty().select2({
             dropdownParent: newFormModal,
             width: '95%',
-            placeholder: "Select template",
-            data: [{ id: 'Select Template', text: 'Select Template' }],
+            placeholder: __('Select template', 'emailkit'),
+            data: [{ id: 'Select Template', text: __('Select Template', 'emailkit') }],
+            language: select2Language
         });
     }
 
@@ -342,8 +397,8 @@ jQuery(document).ready(function ($) {
         if(dropdownEmailType == 'saved-templates'){
 
             if(!emailkit_pro_status){
-                jQuery('.emailkit-pro-msg-title').text('Almost There!');
-                jQuery('.emailkit-pro-msg-content').text('We’ve kept your template safe. Go Pro and keep creating!');
+                jQuery('.emailkit-pro-msg-title').text(__('Almost There!', 'emailkit'));
+                jQuery('.emailkit-pro-msg-content').text(__('We’ve kept your template safe. Go Pro and keep creating!', 'emailkit'));
                 jQuery('.emailkit-pro-alert-msg-wrapper').show();
                 jQuery('.emailkit-blank-template').hide();
 
@@ -387,8 +442,8 @@ jQuery(document).ready(function ($) {
         if( emailType == 'metform' && dropdownTemplateType == 'more-forms'){
             jQuery('.emailkit-blank-template').hide();
             jQuery('.emailkit-edit-template-btn').prop('disabled',true);
-            jQuery('.emailkit-pro-msg-title').text('Only One Step Away!');
-            jQuery('.emailkit-pro-msg-content').text('Your MetForm user confirmation email templates are waiting for you. Upgrade and start creating!');
+            jQuery('.emailkit-pro-msg-title').text(__('Only One Step Away!', 'emailkit'));
+            jQuery('.emailkit-pro-msg-content').text(__('Your MetForm user confirmation email templates are waiting for you. Upgrade and start creating!', 'emailkit'));
             jQuery('.emailkit-pro-alert-msg-wrapper').show();
             jQuery('.emailkit-pro-alert-msg-wrapper').css('height', 'fit-content');
         }else if( emailType != 'saved-templates' && dropdownTemplateType != 'more-forms' ){
@@ -465,12 +520,7 @@ jQuery(document).ready(function ($) {
                     // $('.emailkit-open-new-form-editor-modal').css('opacity','.5');
                     $('.emailkit-templates-list').hide()
                     emailkitWrapper.show();
-                    emailkitWrapper.html("<div><br>" +
-                    '<p>Looks like you\'ve forgot to <br><a class="emailkit_missing_plugin" target="_blank" href="'+response.data.need_plugin.url+'">'
-                    
-                    +response.data.need_plugin.label+` <span class="dashicons dashicons-admin-plugins"></span>
-                `+"</a>"+
-                    "</p></div>")
+                    renderMissingPluginNotice(response.data.need_plugin);
                 }else{
                     if(emailkit_pro_status){
                         $('.emailkit-open-new-form-editor-modal').attr('disabled',false);
@@ -527,12 +577,7 @@ jQuery(document).ready(function ($) {
                     // $('.emailkit-open-new-form-editor-modal').css('opacity','.5');
                     $('.emailkit-templates-list').hide()
                     emailkitWrapper.show();
-                    emailkitWrapper.html("<div><br>" +
-                    '<p>Looks like you\'ve forgot to <br><a class="emailkit_missing_plugin" target="_blank" href="'+response.data.need_plugin.url+'">'
-                    
-                    +response.data.need_plugin.label+` <span class="dashicons dashicons-admin-plugins"></span>
-                `+"</a>"+
-                    "</p></div>")
+                    renderMissingPluginNotice(response.data.need_plugin);
                     // $('.emailkit-template-wrapper').text( response.data.btn )
                 }else{
                     $('.emailkit-open-new-form-editor-modal').attr('disabled',false);
@@ -545,6 +590,7 @@ jQuery(document).ready(function ($) {
                         data: data,
                         width: '95%',
                         dropdownParent: newFormModal,
+                        language: select2Language
                     });
                     
                     $('.emailkit-templates-list .emailkit-template-item').remove()
@@ -617,7 +663,7 @@ jQuery(document).ready(function ($) {
 		title = $('.emailkit_update_inputs .update_template_name').val();
 
 		if(title.trim() == ''){
-			alert('Please Give a title')
+			alert(__('Please give a title', 'emailkit'))
 			return false;
 		}
 
