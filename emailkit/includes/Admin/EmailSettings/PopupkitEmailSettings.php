@@ -78,7 +78,7 @@ class PopupkitEmailSettings
             'post_status'    => 'publish',
             'posts_per_page' => 1,
             'fields'         => 'ids',
-            'meta_query'     => [
+            'meta_query'     => [ // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Lists the EmailKit templates registered for PopupKit emails by their template type meta.
                 [
                     'key'     => 'emailkit_template_type',
                     'value'   => $template_type,

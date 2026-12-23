@@ -30,15 +30,15 @@ class Attr{
 
     public function enqueue_scripts() {
 
-        wp_register_style( 'emailkit-onboard-icon', self::get_url() . 'assets/css/onboard-icon.css' );
-        wp_register_style( 'emailkit-init-css-admin', self::get_url() . 'assets/css/admin-style.css' );
-        wp_register_style( 'emailkit-steps-css-steps', self::get_url() . 'assets/css/steps-style.css' );
+        wp_register_style( 'emailkit-onboard-icon', self::get_url() . 'assets/css/onboard-icon.css', [], EMAILKIT_VERSION );
+        wp_register_style( 'emailkit-init-css-admin', self::get_url() . 'assets/css/admin-style.css', [], EMAILKIT_VERSION );
+        wp_register_style( 'emailkit-steps-css-steps', self::get_url() . 'assets/css/steps-style.css', [], EMAILKIT_VERSION );
         
         wp_enqueue_style( 'emailkit-onboard-icon' );
 
         wp_enqueue_style( 'emailkit-init-css-admin' );
 
-        wp_enqueue_script( 'emailkit-admin-core', self::get_url() . 'assets/js/emailkit-onboard.js', ['jquery'], '', true );
+        wp_enqueue_script( 'emailkit-admin-core', self::get_url() . 'assets/js/emailkit-onboard.js', ['jquery'], EMAILKIT_VERSION, true );
 
         $data['rest_url']   = get_rest_url();
 	    $data['nonce']      = wp_create_nonce('wp_rest');

@@ -3,10 +3,10 @@ namespace EmailKit\Promotional;
 defined('ABSPATH') || exit;
 class ProConsent{
   public function get_consent_form(){
-    // Check if EmailKit Pro is active (replace with your actual check)
-    $is_pro_active = is_plugin_active('emailkit-pro/emailkit-pro.php');
-    $buy_pro_url = 'https://wpmet.com/plugin/emailkit/pricing/'; 
-    $show_pro_badge = !$is_pro_active;
+    if ( ! function_exists( 'is_plugin_active' ) ) {
+        include_once ABSPATH . 'wp-admin/includes/plugin.php';
+    }
+    $emailkit_pro_active = is_plugin_active( 'emailkit-pro/emailkit-pro.php' );
     ?>
         <style>
         .emailkit-user-consent-for-banner{
@@ -24,7 +24,7 @@ class ProConsent{
             border-radius: 5px;
             display: none;
         }
-        .emailkit-copy-paste-section {
+        .emailkit-pro-upsell-card {
             margin-top: 20px;
             padding: 15px 20px;
             background: #fff;
@@ -38,12 +38,17 @@ class ProConsent{
             box-shadow: 0 2px 8px 0 rgba(44,62,80,.04);
             display: flex;
             align-items: center;
+            text-decoration: none;
+            color: inherit;
         }
-        .emailkit-copy-paste-section span {
+        .emailkit-pro-upsell-card .emailkit-pro-upsell-label {
             font-size: 16px;
             font-weight: 500;
+            flex: 1;
+            margin-right: 16px;
+            color: #1d2327;
         }
-        .emailkit-pro-badge {
+        .emailkit-pro-upsell-card .emailkit-pro-badge {
             position: absolute;
             top: -10px;
             right: 12px;
@@ -57,50 +62,7 @@ class ProConsent{
             z-index: 10;
             letter-spacing: 1px;
         }
-        /* Toggle Switch Styles */
-        .emailkit-switch {
-            position: relative;
-            display: inline-block;
-            width: 46px;
-            height: 24px;
-            vertical-align: middle;
-        }
-        .emailkit-switch input {
-            opacity: 0;
-            width: 0;
-            height: 0;
-        }
-        .emailkit-slider {
-            position: absolute;
-            cursor: pointer;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background-color: #ccc;
-            transition: .4s;
-            border-radius: 24px;
-        }
-        .emailkit-slider:before {
-            position: absolute;
-            content: "";
-            height: 18px;
-            width: 18px;
-            left: 3px;
-            bottom: 3px;
-            background-color: white;
-            transition: .4s;
-            border-radius: 50%;
-        }
-        .emailkit-switch input:checked + .emailkit-slider {
-            background-color: #14c87c;
-        }
-        .emailkit-switch input:checked + .emailkit-slider:before {
-            transform: translateX(22px);
-        }
-        .emailkit-switch-label {
-            margin-left: 12px;
-            font-weight: 500;
-            vertical-align: middle;
-        }
-        .emailkit-switch-modern {
+        .emailkit-pro-upsell-switch {
             position: relative;
             display: inline-block;
             width: 60px;
@@ -108,75 +70,35 @@ class ProConsent{
             margin: 0 0 0 auto;
             vertical-align: middle;
             flex-shrink: 0;
-        }
-        .emailkit-switch-modern input {
-            opacity: 0;
-            width: 0;
-            height: 0;
-        }
-        .emailkit-switch-modern.disabled,
-        .emailkit-switch-modern input:disabled + .emailkit-slider-modern {
-            cursor: not-allowed;
-        }
-        .emailkit-copy-paste-section.disabled {
-            cursor: pointer;
-        }
-        .emailkit-copy-paste-section.disabled .emailkit-switch-modern {
-            pointer-events: none;
-        }
-        .emailkit-slider-modern {
-            position: absolute;
-            cursor: pointer;
-            top: 0; left: 0; right: 0; bottom: 0;
             background-color: #f3f4f6;
-            transition: background-color .4s;
-            border-radius: 999px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
             border: 1.5px solid #e4e7ef;
+            border-radius: 999px;
+            box-sizing: border-box;
         }
-        .emailkit-switch-modern input:checked + .emailkit-slider-modern {
-            background-color: #2563eb;
-            border: 1.5px solid #2563eb;
-        }
-        .emailkit-slider-modern:before {
+        .emailkit-pro-upsell-switch:before {
             position: absolute;
             content: "";
             height: 20px;
             width: 20px;
             left: 3px;
-            top: 3px;
+            top: 2px;
             background-color: #fff;
             border-radius: 50%;
-            transition: transform .4s;
             z-index: 2;
             box-shadow: 0 2px 8px 0 rgba(44,62,80,.08);
         }
-        .emailkit-switch-modern input:checked + .emailkit-slider-modern:before {
-            transform: translateX(30px);
-        }
-        .emailkit-switch-text {
+        .emailkit-pro-upsell-switch .emailkit-pro-upsell-switch-text {
             position: absolute;
             top: 50%;
+            right: 8px;
             transform: translateY(-50%);
-            font-size: 12px !important;
+            font-size: 12px;
             text-align: center;
             user-select: none;
-            transition: color .4s, left .4s, right .4s;
             z-index: 1;
             font-weight: 600;
             letter-spacing: 0.5px;
             width: 22px;
-        }
-        .emailkit-switch-modern input:checked + .emailkit-slider-modern .emailkit-switch-text {
-            left: 8px;
-            right: auto;
-            color: #fff;
-        }
-        .emailkit-switch-modern input:not(:checked) + .emailkit-slider-modern .emailkit-switch-text {
-            right: 8px;
-            left: auto;
             color: #b0b7c3;
         }
         /* Pro Modal Styles */
@@ -247,9 +169,6 @@ class ProConsent{
             text-decoration: underline;
             font-weight: 600;
         }
-        .emailkit-disabled-overlay {
-            cursor: pointer;
-        }
         </style>
         <script>
         jQuery(document).ready(function ($) {
@@ -267,72 +186,6 @@ class ProConsent{
                 });
             });
 
-            function updateSwitchText() {
-                var $switch = $('#emailkit-enable-copy-paste-switch');
-                var $text = $switch.next('.emailkit-slider-modern').find('.emailkit-switch-text');
-                if ($switch.is(':checked')) {
-                    $text.text('ON');
-                } else {
-                    $text.text('OFF');
-                }
-            }
-            
-            function updateSwitchState() {
-                var $switch = $('#emailkit-enable-copy-paste-switch');
-                var $container = $('.emailkit-copy-paste-section');
-                var isProActive = <?php echo esc_attr($is_pro_active ? 'true' : 'false'); ?>;
-
-                if (isProActive) {
-                    // Enable switch when Pro is active
-                    $switch.prop('disabled', false);
-                    $container.removeClass('disabled');
-                    $('.emailkit-switch-modern').removeClass('disabled');
-                } else {
-                    // Disable switch when Pro is not active
-                    $switch.prop('disabled', true).prop('checked', false);
-                    $container.addClass('disabled');
-                    $('.emailkit-switch-modern').addClass('disabled');
-                }
-                updateSwitchText();
-            }
-            
-            updateSwitchState();
-            
-            $('#emailkit-enable-copy-paste-switch').on('change', function(){
-                // Only allow changes if Pro is active
-                if (<?php echo esc_attr($is_pro_active ? 'true' : 'false'); ?>) {
-                    updateSwitchText();
-                    let val = $(this).prop('checked') ? 'yes' : 'no';
-                    let data = {
-                        'copy_paste_enabled': val,
-                        'nonce': "<?php echo esc_html(wp_create_nonce( 'ajax-nonce' )); ?>"
-                    };
-                    $.post(ajaxurl + '?action=emailkit_copy_paste_action', data, function(response) {
-                        if (response.success) {
-                            $('#success-notice').fadeIn().delay(1000).slideUp();
-                        } else {
-                            console.error('Failed to save copy-paste setting:', response.data.message);
-                        }
-                    });
-                } else {
-                    // Prevent changes and show modal if Pro is not active
-                    $(this).prop('checked', false);
-                    updateSwitchText();
-                    $('#emailkit-pro-modal').show();
-                }
-            });
-
-            // Pro Modal functionality
-            $('.emailkit-copy-paste-section.disabled').on('click', function(e) {
-                e.preventDefault();
-                $('#emailkit-pro-modal').show();
-            });
-
-            $('.emailkit-pro-modal-close, .emailkit-pro-modal').on('click', function(e) {
-                if (e.target === this) {
-                    $('#emailkit-pro-modal').hide();
-                }
-            });
         }); // end ready function
         </script>
 
@@ -344,22 +197,21 @@ class ProConsent{
         </p>
         </div>
 
-        <!-- Copy-paste switch only -->
-        <div class="emailkit-copy-paste-section<?php echo  esc_attr(!$is_pro_active) ? ' disabled' : ''; ?>">
-            <?php if ($show_pro_badge): ?>
-                <span class="emailkit-pro-badge"><?php esc_html_e( 'PRO', 'emailkit' ); ?></span>
-            <?php endif; ?>
-            <span style="flex: 1; margin-right: 16px;"><?php esc_html_e('Enable Copy Paste', 'emailkit'); ?></span>
-            <label class="emailkit-switch-modern<?php echo esc_attr(!$is_pro_active) ? ' disabled' : ''; ?>">
-                <input type="checkbox" id="emailkit-enable-copy-paste-switch" value="yes" <?php echo esc_attr(($is_pro_active && \EmailKit\Promotional\Util::get_settings('emailkit_enable_copy_paste', 'no') == 'yes') ? 'checked' : ''); ?> <?php echo esc_attr(!$is_pro_active ? 'disabled' : ''); ?> />
-                <span class="emailkit-slider-modern">
-                    <span class="emailkit-switch-text"></span>
-                </span>
-            </label>
+        <?php
+        /**
+         * Promotional only: advertises a feature that the separate EmailKit
+         * Pro plugin adds. This is a link to the product page, not a form
+         * control, and no feature of this plugin is withheld behind it.
+         */
+        if ( ! $emailkit_pro_active ) :
+        ?>
+        <div class="emailkit-pro-upsell-card" id="emailkit-pro-upsell-card">
+            <span class="emailkit-pro-badge"><?php esc_html_e( 'PRO', 'emailkit' ); ?></span>
+            <span class="emailkit-pro-upsell-label"><?php esc_html_e( 'Enable Copy Paste', 'emailkit' ); ?></span>
+            <span class="emailkit-pro-upsell-switch"><span class="emailkit-pro-upsell-switch-text"><?php esc_html_e( 'OFF', 'emailkit' ); ?></span></span>
         </div>
 
         <!-- Pro Modal -->
-        <?php if (!$is_pro_active): ?>
         <div id="emailkit-pro-modal" class="emailkit-pro-modal">
             <div class="emailkit-pro-modal-content">
                 <span class="emailkit-pro-modal-close">&times;</span>
@@ -372,13 +224,29 @@ class ProConsent{
                     printf(
                         /* translators: %s: "pro version" link to the EmailKit pricing page. */
                         esc_html__( 'Purchase our %s to unlock these premium features!', 'emailkit' ),
-                        '<a href="' . esc_url( $buy_pro_url ) . '" target="_blank" class="emailkit-pro-modal-link">' . esc_html__( 'pro version', 'emailkit' ) . '</a>'
+                        '<a href="' . esc_url( 'https://wpmet.com/plugin/emailkit/pricing/' ) . '" target="_blank" class="emailkit-pro-modal-link">' . esc_html__( 'pro version', 'emailkit' ) . '</a>'
                     );
                     ?>
                 </p>
             </div>
         </div>
+
+        <script>
+        jQuery(document).ready(function ($) {
+            "use strict";
+            $('#emailkit-pro-upsell-card').on('click', function (e) {
+                e.preventDefault();
+                $('#emailkit-pro-modal').show();
+            });
+            $('.emailkit-pro-modal-close, #emailkit-pro-modal').on('click', function (e) {
+                if (e.target === this) {
+                    $('#emailkit-pro-modal').hide();
+                }
+            });
+        });
+        </script>
         <?php endif; ?>
+
     <?php
     }
 }

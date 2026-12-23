@@ -586,6 +586,10 @@ jQuery(document).ready(function ($) {
                     emailkitWrapper.hide();
                     var templates = response.data.templates;
                     var data = response.data.template_name;
+                    if (templateTypeDropdown.hasClass('select2-hidden-accessible')) {
+                        templateTypeDropdown.select2('destroy');
+                    }
+                    templateTypeDropdown.empty();
                     templateTypeDropdown.select2({
                         data: data,
                         width: '95%',

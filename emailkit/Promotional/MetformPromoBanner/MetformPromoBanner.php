@@ -22,9 +22,14 @@ if (!class_exists('\EmailKit\Promotional\MetformPromoBanner\MetformPromoBanner')
 		public function __construct()
 		{
 
-			do_action('metform_promo_banner_loaded');
+			/**
+			 * Fires when the MetForm promo banner is loaded.
+			 *
+			 * @since 1.0.0
+			 */
+			do_action('emailkit/metform_promo_banner_loaded');
 
-			if (empty($_GET['post_type']) || 'emailkit' !== $_GET['post_type']) {
+			if (empty($_GET['post_type']) || 'emailkit' !== $_GET['post_type']) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only screen check that decides whether to show an admin notice; no form data is processed or stored.
 				return;
 			}
 

@@ -121,7 +121,7 @@ class TemplateData
         $query = array(
             'post_type' => 'emailkit',
             'relation' => 'AND',
-            'meta_query' => array(
+            'meta_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Loads the stored template whose type and status meta match the requested email type; the values only exist as post meta.
                 array(
                     'key' => 'emailkit_template_type',
                     'value' => $type,

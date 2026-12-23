@@ -70,7 +70,7 @@ class CheckForm
         
         $args = [
             'post_type' => 'emailkit',
-            'meta_query' => [
+            'meta_query' => [ // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Looks up the EmailKit template post for a MetForm form by its template type and status meta; there is no non-meta column for these values.
                 'relation' => 'OR',
                 [
                     'relation' => 'AND',
@@ -104,7 +104,7 @@ class CheckForm
         } else {
             $args = [
                 'post_type' => 'emailkit',
-                'meta_query' => [
+                'meta_query' => [ // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Looks up the EmailKit template post for a MetForm form by its template type and status meta; there is no non-meta column for these values.
                     'relation' => 'OR',
                     [
                         'relation' => 'AND',
@@ -260,7 +260,7 @@ class CheckForm
         
         $args = [
             'post_type' => 'emailkit',
-            'meta_query' => [
+            'meta_query' => [ // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Looks up the EmailKit template post for a PopupKit popup by its template type and status meta; there is no non-meta column for these values.
                 'relation' => 'OR',
                 [
                     'relation' => 'AND',
@@ -298,7 +298,7 @@ class CheckForm
 
         $args = [
             'post_type'      => 'emailkit',
-            'meta_query'     => [[
+            'meta_query'     => [[ // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Resolves a single template post id by template type meta; limited to one result via posts_per_page and fields => ids.
                 'key'     => 'emailkit_template_type',
                 'value'   => $template_type,
                 'compare' => '='
@@ -424,7 +424,7 @@ class CheckForm
 
         $args = [
             'post_type'      => 'emailkit',
-            'meta_query'     => [[
+            'meta_query'     => [[ // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Resolves a single template post id by template type meta; limited to one result via posts_per_page and fields => ids.
                 'key'     => 'emailkit_template_type',
                 'value'   => $template_type,
                 'compare' => '='

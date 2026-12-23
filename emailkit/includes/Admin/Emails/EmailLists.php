@@ -6,6 +6,7 @@ defined( "ABSPATH") || exit;
 class EmailLists {
     const NEW_ORDER = "new_order";
     const CANCELLED_ORDER = "cancelled_order";
+    const CANCELLED_ORDER_CUSTOMER = "customer_cancelled_order";
     const FAILED_ORDER = "failed_order";
     const FAILED_ORDER_CUSTOMER = "customer_failed_order";
     const ORDER_ON_HOLD = "customer_on_hold_order";
@@ -36,7 +37,8 @@ class EmailLists {
         $list = [
             'Select Template'                         =>  esc_html__('Select Template', 'emailkit'),
             self::NEW_ORDER                           =>  esc_html__('New Order', 'emailkit'),
-            self::CANCELLED_ORDER                     =>  esc_html__('Cancelled order', 'emailkit'),
+            self::CANCELLED_ORDER                     =>  esc_html__('Cancelled Order - Admin', 'emailkit'),
+            self::CANCELLED_ORDER_CUSTOMER            =>  esc_html__('Cancelled Order - Customer', 'emailkit'),
             self::FAILED_ORDER                        =>  esc_html__('Failed Order - Admin', 'emailkit'),
             self::FAILED_ORDER_CUSTOMER               =>  esc_html__('Failed Order - Customer', 'emailkit'),
             self::ORDER_ON_HOLD                       =>  esc_html__('Order On Hold', 'emailkit'),
@@ -93,7 +95,7 @@ class EmailLists {
         // Free: Check for templates
         $templates = get_posts([
             'post_type'      => 'emailkit',
-            'meta_query'     => [['key' => ' ', 'value' => 'metform_form_', 'compare' => 'LIKE']],
+            'meta_query'     => [['key' => ' ', 'value' => 'metform_form_', 'compare' => 'LIKE']], // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Checks whether any MetForm template exists; limited to one id via posts_per_page and fields => ids.
             'posts_per_page' => 1,
             'fields'         => 'ids',
             'orderby'        => 'ID',
@@ -146,45 +148,8 @@ class EmailLists {
             'order'          => 'ASC',
         ]);
 
-        // Free: Check for existing templates linked to popupkit
-        $templates = get_posts([
-            'post_type'      => 'emailkit',
-            'meta_query'     => [['key' => 'emailkit_template_type', 'value' => 'popupkit_popup_', 'compare' => 'LIKE']],
-            'posts_per_page' => 1,
-            'fields'         => 'ids',
-            'orderby'        => 'ID',
-            'order'          => 'ASC'
-        ]);
-
-        if (defined('EMAILKITPRO_VERSION') || class_exists('EmailKitPro')) {
-            // Pro: Show all popups
-            foreach ($popupkit_popups as $popup) {
-                $list['popupkit_popup_' . $popup->ID] = esc_html__('Popup: ', 'emailkit') . $popup->post_title;
-            }
-        } else {
-            if (empty($templates)) {
-                // No templates: Show all popups
-                foreach ($popupkit_popups as $popup) {
-                    $list['popupkit_popup_' . $popup->ID] = esc_html__('Popup: ', 'emailkit') . $popup->post_title;
-                }
-            } else {
-                // Templates exist: Show only popups that already have a template
-                $popup_ids = [];
-                foreach ($templates as $template_id) {
-                    $popup_id = get_post_meta($template_id, 'emailkit_popup_id', true) ?:
-                        (preg_match('/popupkit_popup_(\d+)/', get_post_meta($template_id, 'emailkit_template_type', true), $matches) ? $matches[1] : 0);
-                    if ($popup_id) $popup_ids[] = (int) $popup_id;
-                }
-                foreach ($popupkit_popups as $popup) {
-                    if (in_array($popup->ID, $popup_ids)) {
-                        $list['popupkit_popup_' . $popup->ID] = esc_html__('Popup: ', 'emailkit') . $popup->post_title;
-                    }
-                }
-            }
-        }
-
-        if (!class_exists('EmailKitPro') && is_array($popupkit_popups) && count($popupkit_popups) > 1 && !empty($templates)) {
-            $list['more-popups'] = esc_html__('More Popups...', 'emailkit');
+        foreach ($popupkit_popups as $popup) {
+            $list['popupkit_popup_' . $popup->ID] = esc_html__('Popup: ', 'emailkit') . $popup->post_title;
         }
 
         return $template_type ? ($list[$template_type] ?? '') : $list;

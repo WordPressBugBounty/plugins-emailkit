@@ -25,10 +25,10 @@
                 </div>
 
                 <?php
-                $email_types = [];
+                $emailkit_email_types = [];
 
 
-                $email_types = [
+                $emailkit_email_types = [
                     'wordpress' => __('WordPress Email', 'emailkit'),
                     'woocommerce' => __('WooCommerce email', 'emailkit'),
                     'metform' => __('Metform Email', 'emailkit'),
@@ -43,9 +43,9 @@
                             <?php esc_html_e('Select email type', 'emailkit'); ?>
                         </option>
 
-                        <?php foreach ($email_types as $key => $type) { ?>
-                            <option value="<?php echo esc_attr($key); ?>">
-                                <?php echo esc_html($type); ?>
+                        <?php foreach ($emailkit_email_types as $emailkit_type_key => $emailkit_type_label) { ?>
+                            <option value="<?php echo esc_attr($emailkit_type_key); ?>">
+                                <?php echo esc_html($emailkit_type_label); ?>
                             </option>
                         <?php } ?>
                     </select>

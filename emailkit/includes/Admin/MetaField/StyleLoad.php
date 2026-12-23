@@ -75,6 +75,15 @@ class StyleLoad
 		}
 		
 		wp_set_script_translations('emailkit-js', 'emailkit', EMAILKIT_DIR . 'languages');
+
+		/**
+		 * Fires after the email builder assets are enqueued.
+		 *
+		 * Add-on plugins hook here to enqueue their own bundles with
+		 * 'emailkit-js' as a dependency, so they load after the editor
+		 * runtime has been published on window.emailKitExtend.
+		 */
+		do_action('emailkit/editor/after_enqueue_assets');
 	}
 
 	public function builder_data()
@@ -103,7 +112,7 @@ class StyleLoad
 		add_action('wp_footer', 'wp_auth_check_html', 30); */
 
 		// Entry theme style conflict with emailkit
-		if ( isset($_GET['action']) && $_GET['action'] == 'emailkit-builder' && get_template() == 'entry' ) {
+		if ( isset($_GET['action']) && $_GET['action'] == 'emailkit-builder' && get_template() == 'entry' ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only page detection to dequeue a conflicting theme stylesheet; no form data is processed or stored.
 			add_action( 'wp_print_styles', function() {
 				wp_dequeue_style('bootstrap');
 				wp_dequeue_style('swg-css');
@@ -117,7 +126,7 @@ class StyleLoad
 			} 
 
 			// Flatsome theme style conflict with emailkit
-			else if(isset($_GET['action']) && $_GET['action'] == 'emailkit-builder' && get_template() == 'flatsome' ) {
+			else if(isset($_GET['action']) && $_GET['action'] == 'emailkit-builder' && get_template() == 'flatsome' ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only page detection to dequeue a conflicting theme stylesheet; no form data is processed or stored.
 
 				add_action( 'wp_print_styles', function() {
 					wp_dequeue_style('flatsome-main');
@@ -135,7 +144,6 @@ class StyleLoad
 				<?php
 			}
 
-		$copy_paste_enabled = \EmailKit\Promotional\Util::get_settings('emailkit_enable_copy_paste', 'no');
 		$_nonce = wp_create_nonce('wp_rest');
 		$post_id = isset($_GET['post']) ? sanitize_text_field(wp_unslash($_GET['post'])) : ''; //phpcs:ignore WordPress.Security.NonceVerification -- Nonce can't be added in CPT edit page URL
 		$is_emailkit_pro_active = is_plugin_active('emailkit-pro/emailkit-pro.php');
@@ -157,7 +165,6 @@ class StyleLoad
 			'isWoocommreceActivate' => is_plugin_active('woocommerce/woocommerce.php') ? 'active' : 'inactive',
 			'isShippingZoneAvailable' => $is_shipping_zone_available ? 'active' : 'inactive',
 			'iconBaseUrl' => self::EMAILKIT_ICON_BASE_URL,
-			'copyPasteEnabled' => ($is_emailkit_pro_active && $copy_paste_enabled == 'yes') ? true : false,
         ];
 
 		

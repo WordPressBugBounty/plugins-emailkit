@@ -8,22 +8,18 @@ class PluginStatus {
 	
 	private static $instance;
 	private $installedPlugins = [];
-	private $activatedPlugins = [];
 
 	public function __construct() {
+		if ( ! function_exists( 'is_plugin_active' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+
 		$this->collect_installed_plugins();
-		$this->collect_activated_plugins();
 	}
 
 	private function collect_installed_plugins() {
 		foreach ( get_plugins() as $key => $plugin ) {
 			array_push( $this->installedPlugins, $key );
-		}
-	}
-
-	private function collect_activated_plugins() {
-		foreach ( apply_filters( 'active_plugins', get_option( 'active_plugins' ) ) as $plugin ) {
-			array_push( $this->activatedPlugins, $plugin );
 		}
 	}
 
@@ -40,7 +36,7 @@ class PluginStatus {
 	}
 
 	public function get_activated_plugins() {
-		return $this->activatedPlugins;
+		return array_values( array_filter( $this->installedPlugins, [ $this, 'check_activated_plugin' ] ) );
 	}
 
 	public function get_status( $name ) {
@@ -76,7 +72,7 @@ class PluginStatus {
 	}
 
 	public function check_activated_plugin( $name ) {
-		return in_array( $name, $this->activatedPlugins );
+		return is_plugin_active( $name );
 	}
 
 	public function activation_url( $pluginName ) {

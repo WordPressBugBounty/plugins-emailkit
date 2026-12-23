@@ -1,3 +1,8 @@
+<?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly.
+}
+?>
 <div class="emailkit-onboard-step-2-inner">
     <div class="emailkit-onboard-step-2-content">
         <div class="emailkit-onboard-main-header">

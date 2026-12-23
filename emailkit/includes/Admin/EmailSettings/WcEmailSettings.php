@@ -79,7 +79,7 @@ class WcEmailSettings {
 		$args = array(
 			'post_type'      => 'emailkit',
 			'posts_per_page' => -1,
-			'meta_query'     => array(
+			'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Lists the EmailKit templates registered for a WooCommerce email type by their template type meta.
 				'relation' => 'AND', // Use AND relation for matching both conditions
 				array(
 					'key'   => 'emailkit_template_type',

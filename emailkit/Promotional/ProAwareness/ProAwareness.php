@@ -213,7 +213,14 @@ if(!class_exists('\Wpmet\Libs\ProAwareness')) :
 
             <div class="pro_aware grid_container wpmet_pro_a-grid-container">
 
-	            <?php do_action($this->text_domain.'/pro_awareness/before_grid_contents'); ?>
+	            <?php
+				/**
+				 * Fires before the Pro Awareness grid contents.
+				 *
+				 * @since 1.0.0
+				 */
+				do_action('emailkit/pro_awareness/before_grid_contents');
+				?>
 
                 <div class="wpmet_pro_a-row">
 					<?php
@@ -242,7 +249,14 @@ if(!class_exists('\Wpmet\Libs\ProAwareness')) :
 					} ?>
                 </div>
 
-	            <?php do_action($this->text_domain.'/pro_awareness/after_grid_contents'); ?>
+	            <?php
+				/**
+				 * Fires after the Pro Awareness grid contents.
+				 *
+				 * @since 1.0.0
+				 */
+				do_action('emailkit/pro_awareness/after_grid_contents');
+				?>
 
             </div>
 

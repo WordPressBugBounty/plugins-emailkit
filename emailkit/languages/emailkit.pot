@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: EmailKit 1.6.9\n"
+"Project-Id-Version: EmailKit 1.7.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/emailkit\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-15T07:15:04+02:00\n"
+"POT-Creation-Date: 2026-12-15T12:11:51+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: emailkit\n"
@@ -18,7 +18,7 @@ msgstr ""
 #: EmailKit.php
 #: includes/Admin.php:134
 #: includes/Admin.php:135
-#: Promotional/Onboard/views/onboard-steps/step-05.php:13
+#: Promotional/Onboard/views/onboard-steps/step-05.php:18
 msgid "EmailKit"
 msgstr ""
 
@@ -43,8 +43,7 @@ msgid "https://wpmet.com"
 msgstr ""
 
 #: includes/Admin.php:148
-#: Promotional/Promotional.php:252
-#: src/components/editor/Viewport/EditorSidebar/index.js:31
+#: Promotional/Promotional.php:256
 msgid "Settings"
 msgstr ""
 
@@ -82,7 +81,7 @@ msgid "Access denied."
 msgstr ""
 
 #: includes/Admin/Api/CheckForm.php:161
-#: Promotional/Promotional.php:149
+#: Promotional/Promotional.php:153
 msgid "MetForm"
 msgstr ""
 
@@ -103,7 +102,7 @@ msgid "Failed to create template"
 msgstr ""
 
 #: includes/Admin/Api/CheckForm.php:339
-#: Promotional/Promotional.php:163
+#: Promotional/Promotional.php:167
 msgid "PopupKit"
 msgstr ""
 
@@ -344,7 +343,6 @@ msgid "Failed to get template"
 msgstr ""
 
 #: includes/Admin/EmailKitAjax.php:161
-#: Promotional/Util.php:76
 msgid "Insufficient permissions"
 msgstr ""
 
@@ -398,20 +396,14 @@ msgid "Completed Order"
 msgstr ""
 
 #: includes/Admin/Emails/EmailLists.php:45
-#: src/components/editor/WidgetsContainer/wooCommerceToolBox.js:86
-#: src/components/selectors/Others/LowStock/index.js:112
 msgid "Low Stock"
 msgstr ""
 
 #: includes/Admin/Emails/EmailLists.php:46
-#: src/components/editor/WidgetsContainer/wooCommerceToolBox.js:78
-#: src/components/selectors/Others/NoStock/index.js:114
 msgid "No Stock"
 msgstr ""
 
 #: includes/Admin/Emails/EmailLists.php:47
-#: src/components/editor/WidgetsContainer/wooCommerceToolBox.js:70
-#: src/components/selectors/Others/BackOrder/index.js:110
 msgid "Back Order"
 msgstr ""
 
@@ -428,9 +420,6 @@ msgid "Customer Invoice "
 msgstr ""
 
 #: includes/Admin/Emails/EmailLists.php:51
-#: src/components/editor/WidgetsContainer/wooCommerceToolBox.js:52
-#: src/components/selectors/WoCommerce/CustomerNote/index.js:68
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:60
 msgid "Customer Note"
 msgstr ""
 
@@ -466,14 +455,8 @@ msgstr ""
 msgid "Select Popup"
 msgstr ""
 
-#: includes/Admin/Emails/EmailLists.php:162
-#: includes/Admin/Emails/EmailLists.php:168
-#: includes/Admin/Emails/EmailLists.php:180
+#: includes/Admin/Emails/EmailLists.php:150
 msgid "Popup: "
-msgstr ""
-
-#: includes/Admin/Emails/EmailLists.php:187
-msgid "More Popups..."
 msgstr ""
 
 #: includes/Admin/Emails/Helpers/Notice/Notice.php:190
@@ -498,8 +481,14 @@ msgstr ""
 msgid "%1$s, Your Order has been cancelled order.#%2$s - on %3$s"
 msgstr ""
 
+#. translators: %1$s: order ID.
+#: includes/Admin/Emails/Woocommerce/CompletedOrder.php:140
+#, php-format
+msgid "order #%1$s is completed"
+msgstr ""
+
 #. translators: 1: customer full name, 2: order ID.
-#: includes/Admin/Emails/Woocommerce/CompletedOrder.php:143
+#: includes/Admin/Emails/Woocommerce/CompletedOrder.php:147
 #, php-format
 msgid "Hi %1$s, Your order #%2$s is now complete"
 msgstr ""
@@ -674,7 +663,7 @@ msgstr ""
 #: includes/Admin/EmailSettings/MetformEmailSettings.php:214
 #: includes/Admin/EmailSettings/MetformEmailSettings.php:226
 #: includes/Admin/Hooks.php:103
-#: includes/Admin/TemplateList.php:614
+#: includes/Admin/TemplateList.php:630
 msgid "Confirmation Mail To User"
 msgstr ""
 
@@ -699,13 +688,12 @@ msgid "Author"
 msgstr ""
 
 #: includes/Admin/Hooks.php:107
-#: includes/Admin/TemplateList.php:643
+#: includes/Admin/TemplateList.php:659
 msgid "Popup Submission Mail"
 msgstr ""
 
 #: includes/Admin/Hooks.php:131
 #: includes/Admin/MetaBox.php:110
-#: src/components/editor/Viewport/Header.js:549
 msgid "Active"
 msgstr ""
 
@@ -759,7 +747,6 @@ msgstr ""
 
 #: includes/Admin/MetaBox.php:73
 #: includes/views/modal-add-new-email.php:22
-#: src/components/editor/Viewport/EditorSidebar/GlobalSettings.js:106
 msgid "Email Subject"
 msgstr ""
 
@@ -787,12 +774,12 @@ msgstr ""
 msgid "Inactive"
 msgstr ""
 
-#: includes/Admin/TemplateList.php:660
+#: includes/Admin/TemplateList.php:676
 #: includes/views/modal-add-new-email.php:32
 msgid "WordPress Email"
 msgstr ""
 
-#: includes/Admin/TemplateList.php:669
+#: includes/Admin/TemplateList.php:685
 msgid "Woocommerce email"
 msgstr ""
 
@@ -801,7 +788,6 @@ msgid "Create New Email"
 msgstr ""
 
 #: includes/views/modal-add-new-email.php:24
-#: src/libs/common/EmailKitModalContent/SaveAsTemplateModalContent.js:39
 msgid "Enter template name"
 msgstr ""
 
@@ -869,7 +855,6 @@ msgstr ""
 
 #: includes/views/modal-add-new-email.php:116
 #: includes/views/modal-add-new-email.php:119
-#: src/components/editor/Viewport/Header.js:566
 msgid "Blank Template"
 msgstr ""
 
@@ -895,15 +880,15 @@ msgid "Enter Template Name"
 msgstr ""
 
 #: includes/views/modal-editor.php:39
-#: Promotional/Onboard/views/onboard-steps/step-06.php:5
+#: Promotional/Onboard/views/onboard-steps/step-06.php:10
 msgid "Save Changes"
 msgstr ""
 
-#: includes/views/modal-form-template-item.php:33
+#: includes/views/modal-form-template-item.php:36
 msgid "Buy Pro"
 msgstr ""
 
-#: includes/views/modal-form-template-item.php:37
+#: includes/views/modal-form-template-item.php:40
 msgid "Demo"
 msgstr ""
 
@@ -912,237 +897,235 @@ msgid "Customize Premium Template"
 msgstr ""
 
 #: includes/views/pro-popup.php:16
-#: src/libs/common/EmailKitModalContent/ProModalContent.js:21
 msgid "Design a custom email template that matches your brand"
 msgstr ""
 
 #: includes/views/pro-popup.php:17
-#: src/libs/common/EmailKitModalContent/ProModalContent.js:22
 msgid "Upgrade Now"
 msgstr ""
 
-#: Promotional/Onboard/Classes/PluginStatus.php:57
+#: Promotional/Onboard/Classes/PluginStatus.php:53
 msgid "Activated"
 msgstr ""
 
-#: Promotional/Onboard/Classes/PluginStatus.php:60
+#: Promotional/Onboard/Classes/PluginStatus.php:56
 msgid "Activate Now"
 msgstr ""
 
-#: Promotional/Onboard/Classes/PluginStatus.php:65
+#: Promotional/Onboard/Classes/PluginStatus.php:61
 msgid "Install Now"
 msgstr ""
 
-#: Promotional/Onboard/controls/settings/switch.php:50
+#: Promotional/Onboard/controls/settings/switch.php:54
 msgid "View Demo"
 msgstr ""
 
-#: Promotional/Onboard/views/layout-onboard.php:6
+#: Promotional/Onboard/views/layout-onboard.php:11
 msgid "Tutorial"
 msgstr ""
 
-#: Promotional/Onboard/views/layout-onboard.php:7
+#: Promotional/Onboard/views/layout-onboard.php:12
 msgid "Tutorial info"
 msgstr ""
 
-#: Promotional/Onboard/views/layout-onboard.php:12
+#: Promotional/Onboard/views/layout-onboard.php:17
 msgid "Sign Up"
 msgstr ""
 
-#: Promotional/Onboard/views/layout-onboard.php:13
+#: Promotional/Onboard/views/layout-onboard.php:18
 msgid "Sign Up info"
 msgstr ""
 
-#: Promotional/Onboard/views/layout-onboard.php:17
+#: Promotional/Onboard/views/layout-onboard.php:22
 msgid "Website Powerup"
 msgstr ""
 
-#: Promotional/Onboard/views/layout-onboard.php:18
+#: Promotional/Onboard/views/layout-onboard.php:23
 msgid "Website Powerup info"
 msgstr ""
 
-#: Promotional/Onboard/views/layout-onboard.php:27
+#: Promotional/Onboard/views/layout-onboard.php:32
 msgid "Finalizing"
 msgstr ""
 
-#: Promotional/Onboard/views/layout-onboard.php:28
+#: Promotional/Onboard/views/layout-onboard.php:33
 msgid "Finalizing info"
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-01.php:4
+#: Promotional/Onboard/views/onboard-steps/step-01.php:9
 msgid "Check out This Video to Get Started ⤵️"
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-01.php:22
-#: Promotional/Onboard/views/onboard-steps/step-04.php:22
+#: Promotional/Onboard/views/onboard-steps/step-01.php:27
+#: Promotional/Onboard/views/onboard-steps/step-04.php:27
 msgid "Share non-sensitive diagnostic data and details about plugin usage."
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-01.php:25
-#: Promotional/Onboard/views/onboard-steps/step-04.php:25
+#: Promotional/Onboard/views/onboard-steps/step-01.php:30
+#: Promotional/Onboard/views/onboard-steps/step-04.php:30
 msgid "We gather non-sensitive diagnostic data as well as information about plugin use. Your site's URL, WordPress and PHP versions, plugins and themes, as well as your email address, will be used to give you a discount coupon. This information enables us to ensure that this plugin remains consistent with the most common plugins and themes at all times. We pledge not to give you any spam, for sure."
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-01.php:26
-#: Promotional/Onboard/views/onboard-steps/step-04.php:26
+#: Promotional/Onboard/views/onboard-steps/step-01.php:31
+#: Promotional/Onboard/views/onboard-steps/step-04.php:31
 msgid "What types of information do we gather?"
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-01.php:29
-#: Promotional/Onboard/views/onboard-steps/step-02.php:16
-#: Promotional/Onboard/views/onboard-steps/step-03.php:89
-#: Promotional/Onboard/views/onboard-steps/step-04.php:29
-#: Promotional/Onboard/views/onboard-steps/step-05.php:32
+#: Promotional/Onboard/views/onboard-steps/step-01.php:34
+#: Promotional/Onboard/views/onboard-steps/step-02.php:21
+#: Promotional/Onboard/views/onboard-steps/step-03.php:94
+#: Promotional/Onboard/views/onboard-steps/step-04.php:34
+#: Promotional/Onboard/views/onboard-steps/step-05.php:37
 msgid "Back"
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-01.php:30
-#: Promotional/Onboard/views/onboard-steps/step-02.php:17
-#: Promotional/Onboard/views/onboard-steps/step-03.php:90
-#: Promotional/Onboard/views/onboard-steps/step-04.php:30
-#: Promotional/Onboard/views/onboard-steps/step-05.php:33
+#: Promotional/Onboard/views/onboard-steps/step-01.php:35
+#: Promotional/Onboard/views/onboard-steps/step-02.php:22
+#: Promotional/Onboard/views/onboard-steps/step-03.php:95
+#: Promotional/Onboard/views/onboard-steps/step-04.php:35
+#: Promotional/Onboard/views/onboard-steps/step-05.php:38
 msgid "Next"
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-02.php:4
+#: Promotional/Onboard/views/onboard-steps/step-02.php:9
 msgid "The Best Email Builder Plugin for WordPress."
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-02.php:5
+#: Promotional/Onboard/views/onboard-steps/step-02.php:10
 msgid "Sign Up and Join a Thriving Community of Top Marketers, Developers, and Creators! ✨"
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-02.php:9
+#: Promotional/Onboard/views/onboard-steps/step-02.php:14
 msgid "Enter your email address"
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-02.php:11
+#: Promotional/Onboard/views/onboard-steps/step-02.php:16
 msgid "Submit Your Best Email."
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-02.php:11
+#: Promotional/Onboard/views/onboard-steps/step-02.php:16
 msgid "(We Never Spam)"
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-03.php:4
+#: Promotional/Onboard/views/onboard-steps/step-03.php:9
 msgid "Take your website to the next level"
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-03.php:5
+#: Promotional/Onboard/views/onboard-steps/step-03.php:10
 msgid "We have some plugins you can install to get most from Wordpress."
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-03.php:6
+#: Promotional/Onboard/views/onboard-steps/step-03.php:11
 msgid "These are absolute FREE to use."
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-03.php:19
-#: Promotional/Promotional.php:177
+#: Promotional/Onboard/views/onboard-steps/step-03.php:24
+#: Promotional/Promotional.php:181
 msgid "GetGenie"
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-03.php:20
+#: Promotional/Onboard/views/onboard-steps/step-03.php:25
 msgid "Get FREE 2500 AI words, SEO Keyword, and Competitor Analysis credits"
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-03.php:20
+#: Promotional/Onboard/views/onboard-steps/step-03.php:25
 msgid "on your personal AI assistant for Content & SEO right inside WordPress!"
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-03.php:30
+#: Promotional/Onboard/views/onboard-steps/step-03.php:35
 msgid "Your Ultimate Page Builder Blocks for Gutenberg"
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-03.php:40
+#: Promotional/Onboard/views/onboard-steps/step-03.php:45
 msgid "All-in-One Addons for Elementor"
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-03.php:50
+#: Promotional/Onboard/views/onboard-steps/step-03.php:55
 msgid "Completely customize your  WooCommerce WordPress"
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-03.php:60
+#: Promotional/Onboard/views/onboard-steps/step-03.php:65
 msgid "Most flexible drag-and-drop form builder"
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-03.php:70
+#: Promotional/Onboard/views/onboard-steps/step-03.php:75
 msgid "Integrate all your social media to your website"
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-03.php:80
+#: Promotional/Onboard/views/onboard-steps/step-03.php:85
 msgid "Integrate various styled review system in your website"
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-04.php:4
+#: Promotional/Onboard/views/onboard-steps/step-04.php:9
 msgid "Check Out the Easy to Understand Video Tutorials to learn the detailed use of EmailKit."
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-05.php:4
+#: Promotional/Onboard/views/onboard-steps/step-05.php:9
 msgid "Upgrade within the next"
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-05.php:5
+#: Promotional/Onboard/views/onboard-steps/step-05.php:10
 msgid "2 hours"
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-05.php:6
+#: Promotional/Onboard/views/onboard-steps/step-05.php:11
 msgid " and get a "
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-05.php:7
+#: Promotional/Onboard/views/onboard-steps/step-05.php:12
 msgid "40% Discount"
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-05.php:13
-#: Promotional/ProConsent.php:350
+#: Promotional/Onboard/views/onboard-steps/step-05.php:18
+#: Promotional/ProConsent.php:209
 msgid "PRO"
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-05.php:16
+#: Promotional/Onboard/views/onboard-steps/step-05.php:21
 msgid "Free Premium’ Features"
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-05.php:17
+#: Promotional/Onboard/views/onboard-steps/step-05.php:22
 msgid "Premade Templates"
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-05.php:18
+#: Promotional/Onboard/views/onboard-steps/step-05.php:23
 msgid "Design From Scratch"
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-05.php:19
+#: Promotional/Onboard/views/onboard-steps/step-05.php:24
 msgid "Popular CRM Integrations"
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-05.php:20
+#: Promotional/Onboard/views/onboard-steps/step-05.php:25
 msgid "Powerful Shortcode Variables"
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-05.php:23
+#: Promotional/Onboard/views/onboard-steps/step-05.php:28
 msgid "15+ Third-Party API Integrations"
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-05.php:24
+#: Promotional/Onboard/views/onboard-steps/step-05.php:29
 msgid "35+ Form Input Widgets"
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-05.php:25
+#: Promotional/Onboard/views/onboard-steps/step-05.php:30
 msgid "10+ Advanced Features for Customizations"
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-05.php:28
+#: Promotional/Onboard/views/onboard-steps/step-05.php:33
 msgid "Explore PRO"
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-06.php:3
+#: Promotional/Onboard/views/onboard-steps/step-06.php:8
 msgid "Congratulations!"
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-06.php:4
+#: Promotional/Onboard/views/onboard-steps/step-06.php:9
 msgid "Start Giving Your Emails an"
 msgstr ""
 
-#: Promotional/Onboard/views/onboard-steps/step-06.php:4
+#: Promotional/Onboard/views/onboard-steps/step-06.php:9
 msgid "EmailKit Glow Up!"
 msgstr ""
 
@@ -1167,222 +1150,206 @@ msgstr ""
 msgid "Default Title"
 msgstr ""
 
-#: Promotional/ProAwareness/ProAwareness.php:228
+#: Promotional/ProAwareness/ProAwareness.php:235
 msgid "Thumbnail"
 msgstr ""
 
-#: Promotional/ProConsent.php:339
+#: Promotional/ProConsent.php:192
 msgid "Success! Your action was completed."
 msgstr ""
 
-#: Promotional/ProConsent.php:343
+#: Promotional/ProConsent.php:196
 msgid "Show update & fix related important messages, essential tutorials and promotional images on WP Dashboard"
 msgstr ""
 
-#: Promotional/ProConsent.php:352
+#: Promotional/ProConsent.php:210
 msgid "Enable Copy Paste"
 msgstr ""
 
-#: Promotional/ProConsent.php:369
-#: Promotional/Promotional.php:205
+#: Promotional/ProConsent.php:211
+msgid "OFF"
+msgstr ""
+
+#: Promotional/ProConsent.php:221
+#: Promotional/Promotional.php:209
 msgid "Go Premium"
 msgstr ""
 
 #. translators: %s: "pro version" link to the EmailKit pricing page.
-#: Promotional/ProConsent.php:374
+#: Promotional/ProConsent.php:226
 #, php-format
 msgid "Purchase our %s to unlock these premium features!"
 msgstr ""
 
-#: Promotional/ProConsent.php:375
+#: Promotional/ProConsent.php:227
 msgid "pro version"
 msgstr ""
 
-#: Promotional/Promotional.php:29
+#: Promotional/Promotional.php:33
 msgid "Thank you for using EmailKit."
 msgstr ""
 
 #. translators: %s: "Premium Version" link to the EmailKit pricing page.
-#: Promotional/Promotional.php:32
+#: Promotional/Promotional.php:36
 #, php-format
 msgid "To get more amazing features and the outstanding pro ready-made templates, please get the %s."
 msgstr ""
 
-#: Promotional/Promotional.php:33
+#: Promotional/Promotional.php:37
 msgid "Premium Version"
 msgstr ""
 
 #. translators: %s: EmailKit plugin name, wrapped in a <strong> tag.
-#: Promotional/Promotional.php:87
+#: Promotional/Promotional.php:91
 #, php-format
 msgid "Creating custom emails with a no-code solution - %s? 📩"
 msgstr ""
 
 #. translators: %s: "5-star", wrapped in a <strong> tag.
-#: Promotional/Promotional.php:91
+#: Promotional/Promotional.php:95
 #, php-format
 msgid "We would love to hear your thoughts! Share a %s review to keep us motivated. 🙌"
 msgstr ""
 
-#: Promotional/Promotional.php:92
+#: Promotional/Promotional.php:96
 msgid "5-star"
 msgstr ""
 
-#: Promotional/Promotional.php:114
+#: Promotional/Promotional.php:118
 msgid "Our Plugins"
 msgstr ""
 
-#: Promotional/Promotional.php:115
+#: Promotional/Promotional.php:119
 msgid "Get More out of Your WordPress Website!"
 msgstr ""
 
-#: Promotional/Promotional.php:116
+#: Promotional/Promotional.php:120
 msgid "Revamp your website with other top plugins from us. And guess what, they're absolutely free!"
 msgstr ""
 
-#: Promotional/Promotional.php:121
+#: Promotional/Promotional.php:125
 msgid "ElementsKit Elementor addons"
 msgstr ""
 
-#: Promotional/Promotional.php:124
+#: Promotional/Promotional.php:128
 msgid "All-in-one Elementor addon trusted by 1 Million+ users, makes your website builder process easier with ultimate freedom."
 msgstr ""
 
-#: Promotional/Promotional.php:128
+#: Promotional/Promotional.php:132
 msgid "GutenKit"
 msgstr ""
 
-#: Promotional/Promotional.php:131
+#: Promotional/Promotional.php:135
 msgid "Gutenberg blocks, patterns, and templates that extend the page-building experience using the WordPress block editor."
 msgstr ""
 
-#: Promotional/Promotional.php:135
+#: Promotional/Promotional.php:139
 msgid "Rox Dynamic CPT Fields"
 msgstr ""
 
-#: Promotional/Promotional.php:138
+#: Promotional/Promotional.php:142
 msgid "Build custom post types, fields, taxonomies, and dynamic frontend layouts for WordPress, with zero coding and full AI-generated schema."
 msgstr ""
 
-#: Promotional/Promotional.php:142
+#: Promotional/Promotional.php:146
 msgid "Rox Appointment Booking"
 msgstr ""
 
-#: Promotional/Promotional.php:145
+#: Promotional/Promotional.php:149
 msgid "Manage bookings, agents, payments, and calendars from one dashboard! A complete appointment and scheduling solution for WordPress."
 msgstr ""
 
-#: Promotional/Promotional.php:152
+#: Promotional/Promotional.php:156
 msgid "Drag & drop form builder for Elementor to create contact forms, multi-step forms, and more — smoother, faster, and better!"
 msgstr ""
 
-#: Promotional/Promotional.php:156
+#: Promotional/Promotional.php:160
 msgid "Shopengine"
 msgstr ""
 
-#: Promotional/Promotional.php:159
+#: Promotional/Promotional.php:163
 msgid "Complete WooCommerce solution for Elementor to fully customize any pages including cart, checkout, shop page, and so on."
 msgstr ""
 
-#: Promotional/Promotional.php:166
+#: Promotional/Promotional.php:170
 msgid "Design popups that convert, right in your WordPress dashboard."
 msgstr ""
 
-#: Promotional/Promotional.php:170
+#: Promotional/Promotional.php:174
 msgid "TableKit"
 msgstr ""
 
-#: Promotional/Promotional.php:173
+#: Promotional/Promotional.php:177
 msgid "Fully Customizable. Multi-Media Integration. Synch Any Data Files. All Within Block Editor."
 msgstr ""
 
-#: Promotional/Promotional.php:180
+#: Promotional/Promotional.php:184
 msgid "Your personal AI assistant for content and SEO. Write content that ranks on Google with NLP keywords and SERP analysis data."
 msgstr ""
 
-#: Promotional/Promotional.php:184
+#: Promotional/Promotional.php:188
 msgid "WP Social"
 msgstr ""
 
-#: Promotional/Promotional.php:187
+#: Promotional/Promotional.php:191
 msgid "Add social share, login, and engagement counter — unified solution for all social media with tons of different styles for your website."
 msgstr ""
 
-#: Promotional/Promotional.php:191
+#: Promotional/Promotional.php:195
 msgid "Blocks for ShopEngine"
 msgstr ""
 
-#: Promotional/Promotional.php:194
+#: Promotional/Promotional.php:198
 msgid "All in one WooCommerce solution for Gutenberg! Build your WooCommerce pages in a block editor with full customization."
 msgstr ""
 
-#: Promotional/Promotional.php:219
+#: Promotional/Promotional.php:223
 msgid "Join the Community"
 msgstr ""
 
-#: Promotional/Promotional.php:221
+#: Promotional/Promotional.php:225
 msgid "Join our Facebook group to get 20% discount coupon on premium products. Follow us to get more exciting offers."
 msgstr ""
 
-#: Promotional/Promotional.php:226
+#: Promotional/Promotional.php:230
 msgid "Video Tutorials"
 msgstr ""
 
-#: Promotional/Promotional.php:228
+#: Promotional/Promotional.php:232
 msgid "Learn the step by step process for developing your site easily from video tutorials."
 msgstr ""
 
-#: Promotional/Promotional.php:232
+#: Promotional/Promotional.php:236
 msgid "Request a feature"
 msgstr ""
 
-#: Promotional/Promotional.php:234
+#: Promotional/Promotional.php:238
 msgid "Have any special feature in mind? Let us know through the feature request."
 msgstr ""
 
-#: Promotional/Promotional.php:238
-#: Promotional/Promotional.php:249
+#: Promotional/Promotional.php:242
+#: Promotional/Promotional.php:253
 msgid "Documentation"
 msgstr ""
 
-#: Promotional/Promotional.php:240
+#: Promotional/Promotional.php:244
 msgid "Detailed documentation to help you understand the functionality of each feature."
 msgstr ""
 
-#: Promotional/Promotional.php:244
+#: Promotional/Promotional.php:248
 msgid "Public Roadmap"
 msgstr ""
 
-#: Promotional/Promotional.php:246
+#: Promotional/Promotional.php:250
 msgid "Check our upcoming new features, detailed development stories and tasks"
 msgstr ""
 
-#: Promotional/Promotional.php:250
+#: Promotional/Promotional.php:254
 msgid "Facebook Community"
 msgstr ""
 
-#: Promotional/Promotional.php:251
+#: Promotional/Promotional.php:255
 msgid "Rate the plugin ★★★★★"
-msgstr ""
-
-#: Promotional/Util.php:71
-msgid "Security check failed"
-msgstr ""
-
-#: Promotional/Util.php:84
-msgid "EmailKit Pro is required for copy-paste feature"
-msgstr ""
-
-#: Promotional/Util.php:93
-msgid "Invalid value provided"
-msgstr ""
-
-#: Promotional/Util.php:102
-msgid "Copy-paste setting updated successfully"
-msgstr ""
-
-#: Promotional/Util.php:106
-msgid "Failed to save setting"
 msgstr ""
 
 #: assets/admin/js/popup.js:11
@@ -1439,7 +1406,6 @@ msgstr ""
 
 #: assets/admin/js/popup.js:86
 #: assets/admin/js/popup.js:127
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:156
 msgid "Search..."
 msgstr ""
 
@@ -1481,1808 +1447,4 @@ msgstr ""
 
 #: assets/admin/js/popup.js:666
 msgid "Please give a title"
-msgstr ""
-
-#: src/components/editor/RenderNode.js:186
-msgid "Delete"
-msgstr ""
-
-#: src/components/editor/RenderNode.js:187
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:153
-msgid "Copy"
-msgstr ""
-
-#: src/components/editor/RenderNode.js:188
-msgid "Move"
-msgstr ""
-
-#: src/components/editor/RenderNode.js:189
-msgid "Duplicate"
-msgstr ""
-
-#: src/components/editor/RenderNode.js:190
-msgid "Copied successfully"
-msgstr ""
-
-#: src/components/editor/Toolbar/BorderControl/index.js:31
-msgid "Border Type"
-msgstr ""
-
-#: src/components/editor/Toolbar/BorderControl/index.js:32
-#: src/components/selectors/WoCommerce/OrderItem/OrderItemSettings.js:59
-msgid "Border Color"
-msgstr ""
-
-#: src/components/editor/Toolbar/BorderControl/index.js:33
-msgid "Border Width"
-msgstr ""
-
-#: src/components/editor/Toolbar/BorderControl/index.js:34
-#: src/components/selectors/Basic/Container/ContainerSettings.js:37
-#: src/components/selectors/Basic/Container_v2/ContainerSettings.js:40
-#: src/components/selectors/Basic/ImageUpload/ImageUploadSettings.js:31
-#: src/components/selectors/Basic/VideoBlock/VideoBlockSettings.js:30
-msgid "Border Radius"
-msgstr ""
-
-#: src/components/editor/Toolbar/BoxShadow/index.js:29
-msgid "Box Shadow"
-msgstr ""
-
-#: src/components/editor/Toolbar/BoxShadow/index.js:30
-#: src/components/selectors/Basic/Button/ButtonSettings.js:34
-#: src/components/selectors/Basic/Footer/FooterSettings.js:41
-#: src/components/selectors/Basic/Socials_v2/SocialActionCard.js:94
-#: src/components/selectors/Basic/SubTitle/SubTitleSettings.js:25
-#: src/components/selectors/Others/BackOrder/BackOrderSettings.js:21
-#: src/components/selectors/Others/LowStock/LowStockSettings.js:22
-#: src/components/selectors/Others/NoStock/NoStockSettings.js:22
-#: src/components/selectors/WoCommerce/BillingAddress/BillingAddressSettings.js:28
-#: src/components/selectors/WoCommerce/BillingShippingCombine/BillingShippingSettings.js:28
-#: src/components/selectors/WoCommerce/OrderItem/OrderItemSettings.js:52
-#: src/components/selectors/WoCommerce/OrderItem/style/Style2Settings.js:19
-#: src/components/selectors/WoCommerce/ShippingAddress/ShippingAddressSettings.js:28
-msgid "Color"
-msgstr ""
-
-#: src/components/editor/Toolbar/Dimension/index.js:10
-msgid "width"
-msgstr ""
-
-#: src/components/editor/Toolbar/Dimension/index.js:11
-msgid "height"
-msgstr ""
-
-#. translators: %s: allowed file type, e.g. "image" or "video"
-#: src/components/editor/Toolbar/FileUpload/index.js:107
-#, js-format
-msgid "Only %s can be uploaded here."
-msgstr ""
-
-#: src/components/editor/Toolbar/FileUpload/index.js:154
-msgid "Uploading..."
-msgstr ""
-
-#: src/components/editor/Toolbar/FileUpload/index.js:155
-msgid "No file chosen"
-msgstr ""
-
-#: src/components/editor/Toolbar/FileUpload/index.js:156
-msgid "Choose file"
-msgstr ""
-
-#: src/components/editor/Toolbar/FileUpload/index.js:157
-msgid "Are you sure want to delete this file?"
-msgstr ""
-
-#: src/components/editor/Toolbar/FontFamily/index.js:19
-#: src/components/editor/Toolbar/Typography/index.js:26
-#: src/components/selectors/Basic/Container_v2/ContainerSettings.js:41
-#: src/components/selectors/Basic/EmailHeading/EmailHeadingSettings.js:26
-#: src/components/selectors/Basic/ImageBox/ImageBoxSettings.js:46
-#: src/components/selectors/Basic/SubTitle/SubTitleSettings.js:26
-#: src/components/selectors/Basic/Text/TextSettings.js:27
-#: src/components/selectors/Others/NewUserRegWP/NewUserRegSettings.js:20
-#: src/components/selectors/Others/ResetPasswordWP/ResetPasswordWPSetting.js:30
-msgid "Font Family"
-msgstr ""
-
-#: src/components/editor/Toolbar/IconPicker/index.js:20
-#: src/components/selectors/Basic/Socials_v2/SocialActionCard.js:99
-msgid "Select Icon"
-msgstr ""
-
-#: src/components/editor/Toolbar/IconPicker/index.js:21
-msgid "Remove Icon"
-msgstr ""
-
-#: src/components/editor/Toolbar/IconPicker/index.js:22
-msgid "Icon Picker"
-msgstr ""
-
-#: src/components/editor/Toolbar/IconPicker/index.js:105
-msgid "Search Icon"
-msgstr ""
-
-#: src/components/editor/Toolbar/IconPicker/UtilsComponents/IconsList.js:11
-msgid "Insert"
-msgstr ""
-
-#: src/components/editor/Toolbar/IconPicker/UtilsComponents/IconsList.js:12
-msgid "No icons match your search."
-msgstr ""
-
-#: src/components/editor/Toolbar/Spacing/SpacingItem.js:15
-#: src/components/selectors/Basic/List/ListSettings.js:24
-msgid "Top"
-msgstr ""
-
-#: src/components/editor/Toolbar/Spacing/SpacingItem.js:16
-#: src/components/selectors/Basic/List/ListSettings.js:18
-msgid "Right"
-msgstr ""
-
-#: src/components/editor/Toolbar/Spacing/SpacingItem.js:17
-#: src/components/selectors/Basic/List/ListSettings.js:25
-msgid "Bottom"
-msgstr ""
-
-#: src/components/editor/Toolbar/Spacing/SpacingItem.js:18
-#: src/components/selectors/Basic/List/ListSettings.js:16
-msgid "Left"
-msgstr ""
-
-#: src/components/editor/Toolbar/Spacing/SpacingItem.js:62
-msgid "Link values together"
-msgstr ""
-
-#: src/components/editor/Toolbar/TabControl/index.js:44
-msgid "Widget settings tabs"
-msgstr ""
-
-#: src/components/editor/Toolbar/Typography/index.js:25
-#: src/components/selectors/Basic/Container_v2/ContainerSettings.js:25
-#: src/components/selectors/Basic/EmailHeading/EmailHeadingSettings.js:25
-#: src/components/selectors/Basic/List/ListSettings.js:13
-#: src/components/selectors/Others/NewUserRegWP/NewUserRegSettings.js:19
-msgid "Typography"
-msgstr ""
-
-#: src/components/editor/Toolbar/Typography/index.js:27
-#: src/components/selectors/Basic/EmailHeading/EmailHeadingSettings.js:27
-#: src/components/selectors/Basic/ImageBox/ImageBoxSettings.js:47
-#: src/components/selectors/Basic/List/ListSettings.js:14
-#: src/components/selectors/Basic/Text/TextSettings.js:28
-#: src/components/selectors/Others/NewUserRegWP/NewUserRegSettings.js:21
-#: src/components/selectors/Others/ResetPasswordWP/ResetPasswordWPSetting.js:31
-msgid "Font Size"
-msgstr ""
-
-#: src/components/editor/Toolbar/Typography/index.js:28
-#: src/components/selectors/Basic/EmailHeading/EmailHeadingSettings.js:28
-#: src/components/selectors/Basic/ImageBox/ImageBoxSettings.js:48
-#: src/components/selectors/Basic/Text/TextSettings.js:29
-#: src/components/selectors/Others/NewUserRegWP/NewUserRegSettings.js:22
-#: src/components/selectors/Others/ResetPasswordWP/ResetPasswordWPSetting.js:32
-msgid "Font Weight"
-msgstr ""
-
-#: src/components/editor/Toolbar/Typography/index.js:29
-#: src/components/selectors/Basic/EmailHeading/EmailHeadingSettings.js:30
-#: src/components/selectors/Basic/ImageBox/ImageBoxSettings.js:50
-#: src/components/selectors/Basic/Text/TextSettings.js:31
-#: src/components/selectors/Others/NewUserRegWP/NewUserRegSettings.js:24
-#: src/components/selectors/Others/ResetPasswordWP/ResetPasswordWPSetting.js:34
-msgid "Transform"
-msgstr ""
-
-#: src/components/editor/Toolbar/Typography/index.js:30
-msgid "Line Height"
-msgstr ""
-
-#: src/components/editor/Toolbar/Typography/index.js:31
-msgid "Font Style"
-msgstr ""
-
-#: src/components/editor/Viewport/EditorSidebar/GlobalSettings.js:107
-msgid "Email Pre-Header"
-msgstr ""
-
-#: src/components/editor/Viewport/EditorSidebar/GlobalSettings.js:108
-msgid "Email Settings"
-msgstr ""
-
-#: src/components/editor/Viewport/EditorSidebar/GlobalSettings.js:109
-msgid "Body Style"
-msgstr ""
-
-#: src/components/editor/Viewport/EditorSidebar/index.js:29
-msgid "Elements"
-msgstr ""
-
-#: src/components/editor/Viewport/EditorSidebar/index.js:30
-msgid "Templates"
-msgstr ""
-
-#: src/components/editor/Viewport/EditorSidebar/index.js:111
-msgid "EmailKit Build Custom Templates"
-msgstr ""
-
-#: src/components/editor/Viewport/EditorSidebar/TemplateList.js:110
-msgid "Successfully deleted"
-msgstr ""
-
-#: src/components/editor/Viewport/EditorSidebar/TemplateList.js:114
-msgid "Failed to delete"
-msgstr ""
-
-#: src/components/editor/Viewport/EditorSidebar/TemplateList.js:149
-msgid "Do you want to replace your template?"
-msgstr ""
-
-#: src/components/editor/Viewport/Header.js:88
-#: src/components/editor/Viewport/Header.js:149
-msgid "Successfully saved"
-msgstr ""
-
-#: src/components/editor/Viewport/Header.js:89
-#: src/components/editor/Viewport/Header.js:150
-msgid "Failed to save"
-msgstr ""
-
-#: src/components/editor/Viewport/Header.js:520
-msgid "Your template has been reset!"
-msgstr ""
-
-#: src/components/editor/Viewport/Header.js:521
-msgid "Something went wrong!"
-msgstr ""
-
-#: src/components/editor/Viewport/Header.js:552
-msgid "Preview"
-msgstr ""
-
-#: src/components/editor/Viewport/Header.js:553
-#: src/libs/common/EmailKitModalContent/SaveAsTemplateModalContent.js:38
-msgid "Save"
-msgstr ""
-
-#: src/components/editor/Viewport/Header.js:554
-msgid "Undo"
-msgstr ""
-
-#: src/components/editor/Viewport/Header.js:555
-msgid "Redo"
-msgstr ""
-
-#: src/components/editor/Viewport/Header.js:556
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:152
-msgid "Shortcodes"
-msgstr ""
-
-#: src/components/editor/Viewport/Header.js:557
-msgid "Test Email"
-msgstr ""
-
-#: src/components/editor/Viewport/Header.js:558
-msgid "Save as Templates"
-msgstr ""
-
-#: src/components/editor/Viewport/Header.js:559
-#: src/libs/common/EmailKitModalContent/ModalContent.js:46
-msgid "Reset"
-msgstr ""
-
-#: src/components/editor/Viewport/Header.js:560
-#: src/libs/common/EmailKitModalContent/SaveAsTemplateModalContent.js:37
-msgid "Saving"
-msgstr ""
-
-#: src/components/editor/Viewport/Header.js:561
-msgid "Activate customized template"
-msgstr ""
-
-#: src/components/editor/Viewport/Header.js:562
-msgid "Send Test Email"
-msgstr ""
-
-#: src/components/editor/Viewport/Header.js:563
-msgid "Are you certain you wish to exit?"
-msgstr ""
-
-#: src/components/editor/Viewport/Header.js:564
-msgid "Back to Dashboard"
-msgstr ""
-
-#: src/components/editor/Viewport/Header.js:565
-msgid "Do you want to reset your template?"
-msgstr ""
-
-#: src/components/editor/Viewport/Header.js:567
-msgid "View Pages"
-msgstr ""
-
-#: src/components/editor/Viewport/Header.js:675
-msgid "Responsive preview device tabs"
-msgstr ""
-
-#: src/components/editor/Viewport/Navigator/index.js:11
-msgid "Navigator"
-msgstr ""
-
-#: src/components/editor/Viewport/Sidebar/index.js:39
-msgid "Customize"
-msgstr ""
-
-#: src/components/editor/Viewport/Sidebar/index.js:40
-msgid "Layers"
-msgstr ""
-
-#: src/components/editor/WidgetsContainer/basicToolBox.js:26
-#: src/components/selectors/Basic/EmailHeading/EmailHeadingSettings.js:23
-#: src/components/selectors/Basic/EmailHeading/index.js:85
-#: src/components/selectors/Basic/ImageBox/ImageBoxSettings.js:30
-msgid "Heading"
-msgstr ""
-
-#: src/components/editor/WidgetsContainer/basicToolBox.js:32
-#: src/components/selectors/Basic/SubTitle/index.js:78
-#: src/components/selectors/Basic/SubTitle/SubTitleSettings.js:22
-msgid "Sub Title"
-msgstr ""
-
-#: src/components/editor/WidgetsContainer/basicToolBox.js:38
-#: src/components/selectors/Basic/Button/ButtonSettings.js:38
-#: src/components/selectors/Basic/List/ListSettings.js:27
-#: src/components/selectors/Basic/Text/index.js:69
-#: src/components/selectors/Basic/Text/TextSettings.js:21
-#: src/components/selectors/CanvasContainer/CanvasContainerSettings.js:15
-msgid "Text"
-msgstr ""
-
-#: src/components/editor/WidgetsContainer/basicToolBox.js:44
-#: src/components/selectors/Basic/Button/ButtonSettings.js:30
-#: src/components/selectors/Basic/Button/index.js:80
-#: src/components/selectors/Basic/ImageBox/ImageBoxSettings.js:63
-msgid "Button"
-msgstr ""
-
-#: src/components/editor/WidgetsContainer/basicToolBox.js:50
-msgid "Column Section"
-msgstr ""
-
-#: src/components/editor/WidgetsContainer/basicToolBox.js:60
-#: src/components/selectors/Basic/VideoBlock/index.js:88
-msgid "Video"
-msgstr ""
-
-#: src/components/editor/WidgetsContainer/basicToolBox.js:66
-msgid "HTML"
-msgstr ""
-
-#: src/components/editor/WidgetsContainer/basicToolBox.js:72
-#: src/components/selectors/Basic/Container_v2/index.js:103
-#: src/components/selectors/Basic/ImageBox/ImageBoxSettings.js:32
-msgid "Container"
-msgstr ""
-
-#: src/components/editor/WidgetsContainer/basicToolBox.js:78
-#: src/components/selectors/Basic/Socials/index.js:103
-#: src/components/selectors/Basic/Socials_v2/index.js:93
-msgid "Social Icons"
-msgstr ""
-
-#: src/components/editor/WidgetsContainer/basicToolBox.js:84
-#: src/components/selectors/Basic/ImageBox/index.js:189
-msgid "Image Box"
-msgstr ""
-
-#: src/components/editor/WidgetsContainer/basicToolBox.js:104
-#: src/components/selectors/Basic/ImageBox/ImageBoxSettings.js:42
-msgid "Upload Image"
-msgstr ""
-
-#: src/components/editor/WidgetsContainer/basicToolBox.js:129
-#: src/components/editor/WidgetsContainer/generalToolBox.js:23
-#: src/components/selectors/General/Divider/index.js:36
-msgid "Divider"
-msgstr ""
-
-#: src/components/editor/WidgetsContainer/basicToolBox.js:135
-#: src/components/editor/WidgetsContainer/generalToolBox.js:29
-#: src/components/selectors/General/Space/index.js:23
-msgid "Space"
-msgstr ""
-
-#: src/components/editor/WidgetsContainer/basicToolBox.js:141
-#: src/components/selectors/Basic/Footer/index.js:91
-#: src/components/selectors/Others/AccountReg/AccountRegSettings.js:23
-#: src/components/selectors/Others/NewUserRegWP/NewUserRegSettings.js:34
-#: src/components/selectors/Others/PasswordReset/PasswordResetSettings.js:24
-#: src/components/selectors/Others/ResetPasswordWP/ResetPasswordWPSetting.js:22
-#: src/components/selectors/WoCommerce/CustomerNote/CustomerNoteSettings.js:22
-#: src/components/selectors/WoCommerce/OrderItem/style/Style2Settings.js:32
-msgid "Footer"
-msgstr ""
-
-#: src/components/editor/WidgetsContainer/index.js:15
-msgid "WordPress"
-msgstr ""
-
-#: src/components/editor/WidgetsContainer/index.js:22
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:24
-msgid "WooCommerce"
-msgstr ""
-
-#: src/components/editor/WidgetsContainer/index.js:65
-#: src/components/selectors/Basic/ImageBox/ImageBoxSettings.js:62
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:9
-msgid "General"
-msgstr ""
-
-#: src/components/editor/WidgetsContainer/index.js:143
-msgid "Search Widget..."
-msgstr ""
-
-#: src/components/editor/WidgetsContainer/index.js:159
-msgid "No search match."
-msgstr ""
-
-#: src/components/editor/WidgetsContainer/othersToolBox.js:13
-msgid "New User Register"
-msgstr ""
-
-#: src/components/editor/WidgetsContainer/othersToolBox.js:19
-#: src/components/selectors/Others/ResetPasswordWP/index.js:66
-msgid "WP Reset Password"
-msgstr ""
-
-#: src/components/editor/WidgetsContainer/wooCommerceToolBox.js:22
-#: src/components/selectors/WoCommerce/ShippingAddress/index.js:112
-msgid "Shipping Address"
-msgstr ""
-
-#: src/components/editor/WidgetsContainer/wooCommerceToolBox.js:28
-#: src/components/selectors/WoCommerce/BillingAddress/index.js:113
-msgid "Billing Address"
-msgstr ""
-
-#: src/components/editor/WidgetsContainer/wooCommerceToolBox.js:34
-msgid "Billing Shipping Address"
-msgstr ""
-
-#: src/components/editor/WidgetsContainer/wooCommerceToolBox.js:40
-msgid "Order Item"
-msgstr ""
-
-#: src/components/editor/WidgetsContainer/wooCommerceToolBox.js:58
-#: src/components/selectors/Others/AccountReg/index.js:73
-msgid "Customer Register"
-msgstr ""
-
-#: src/components/editor/WidgetsContainer/wooCommerceToolBox.js:64
-#: src/components/selectors/Others/PasswordReset/index.js:66
-msgid "Password Reset"
-msgstr ""
-
-#: src/components/editor/WidgetsContainer/wooCommerceToolBox.js:94
-#: src/components/selectors/Others/PaymentGateway/index.js:82
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:66
-msgid "Payment Gateway"
-msgstr ""
-
-#: src/components/selectors/Basic/BackgroundImage/index.js:56
-#: src/components/selectors/Basic/Container/ContainerSettings.js:25
-#: src/components/selectors/Basic/Container_v2/ContainerSettings.js:29
-msgid "Background Image"
-msgstr ""
-
-#: src/components/selectors/Basic/Button/ButtonSettings.js:28
-#: src/components/selectors/Basic/EmailHeading/EmailHeadingSettings.js:22
-#: src/components/selectors/Basic/Footer/FooterSettings.js:24
-#: src/components/selectors/Basic/HtmlCodeEditor/HtmlCodeEditorSettings.js:11
-#: src/components/selectors/Basic/ImageBox/ImageBoxSettings.js:29
-#: src/components/selectors/Basic/ImageUpload/ImageUploadSettings.js:32
-#: src/components/selectors/Basic/SubTitle/SubTitleSettings.js:21
-#: src/components/selectors/Basic/Text/TextSettings.js:20
-#: src/components/selectors/Basic/VideoBlock/VideoBlockSettings.js:22
-#: src/components/selectors/Others/AccountReg/AccountRegSettings.js:18
-#: src/components/selectors/Others/BackOrder/BackOrderSettings.js:17
-#: src/components/selectors/Others/LowStock/LowStockSettings.js:18
-#: src/components/selectors/Others/NewUserRegWP/NewUserRegSettings.js:37
-#: src/components/selectors/Others/NoStock/NoStockSettings.js:18
-#: src/components/selectors/Others/PasswordReset/PasswordResetSettings.js:20
-#: src/components/selectors/Others/PaymentGateway/PaymentGatewaySettings.js:15
-#: src/components/selectors/Others/ResetPasswordWP/ResetPasswordWPSetting.js:18
-#: src/components/selectors/WoCommerce/BillingAddress/BillingAddressSettings.js:18
-#: src/components/selectors/WoCommerce/BillingShippingCombine/BillingShippingSettings.js:17
-#: src/components/selectors/WoCommerce/CustomerNote/CustomerNoteSettings.js:19
-#: src/components/selectors/WoCommerce/ShippingAddress/ShippingAddressSettings.js:17
-msgid "Content"
-msgstr ""
-
-#: src/components/selectors/Basic/Button/ButtonSettings.js:29
-#: src/components/selectors/Basic/EmailHeading/EmailHeadingSettings.js:39
-#: src/components/selectors/Basic/Footer/FooterSettings.js:28
-#: src/components/selectors/Basic/ImageUpload/ImageUploadSettings.js:35
-#: src/components/selectors/Others/PasswordReset/PasswordResetSettings.js:23
-#: src/components/selectors/Others/ResetPasswordWP/ResetPasswordWPSetting.js:21
-msgid "Link"
-msgstr ""
-
-#: src/components/selectors/Basic/Button/ButtonSettings.js:31
-msgid "Full"
-msgstr ""
-
-#: src/components/selectors/Basic/Button/ButtonSettings.js:32
-#: src/components/selectors/Basic/Button/ButtonSettings.js:42
-msgid "Outline"
-msgstr ""
-
-#: src/components/selectors/Basic/Button/ButtonSettings.js:33
-#: src/components/selectors/Basic/Container/ContainerSettings.js:24
-#: src/components/selectors/Basic/Container_v2/ContainerSettings.js:28
-#: src/components/selectors/Basic/ImageBox/ImageBoxSettings.js:43
-#: src/components/selectors/Basic/ImageUpload/ImageUploadSettings.js:26
-#: src/components/selectors/Basic/Socials_v2/SocialActionCard.js:95
-#: src/components/selectors/CanvasContainer/CanvasContainerSettings.js:13
-#: src/components/selectors/General/Columns/ColumnSettings.js:36
-#: src/components/selectors/General/Divider/DividerSettings.js:17
-#: src/components/selectors/General/Row/ColumnSettings.js:22
-#: src/components/selectors/General/Row/RowSettings.js:23
-#: src/components/selectors/General/Row_v2/ColumnSettings.js:22
-#: src/components/selectors/General/Row_v2/RowSettings.js:24
-#: src/components/selectors/General/Space/SpaceSettings.js:14
-msgid "Background"
-msgstr ""
-
-#: src/components/selectors/Basic/Button/ButtonSettings.js:35
-#: src/components/selectors/Basic/Container/ContainerSettings.js:27
-#: src/components/selectors/Basic/Container_v2/ContainerSettings.js:30
-#: src/components/selectors/Basic/EmailHeading/EmailHeadingSettings.js:31
-#: src/components/selectors/Basic/Footer/FooterSettings.js:38
-#: src/components/selectors/Basic/ImageBox/ImageBoxSettings.js:39
-#: src/components/selectors/Basic/ImageUpload/ImageUploadSettings.js:30
-#: src/components/selectors/Basic/List/ListSettings.js:23
-#: src/components/selectors/Basic/SubTitle/SubTitleSettings.js:32
-#: src/components/selectors/Basic/Text/TextSettings.js:24
-#: src/components/selectors/Basic/VideoBlock/VideoBlockSettings.js:29
-#: src/components/selectors/General/Columns/ColumnSettings.js:38
-#: src/components/selectors/General/Divider/DividerSettings.js:18
-#: src/components/selectors/General/Row/ColumnSettings.js:24
-#: src/components/selectors/General/Row/RowSettings.js:28
-#: src/components/selectors/General/Row_v2/ColumnSettings.js:24
-#: src/components/selectors/General/Row_v2/RowSettings.js:30
-#: src/components/selectors/Others/AccountReg/AccountRegSettings.js:28
-#: src/components/selectors/Others/BackOrder/BackOrderSettings.js:24
-#: src/components/selectors/Others/LowStock/LowStockSettings.js:25
-#: src/components/selectors/Others/NewUserRegWP/NewUserRegSettings.js:30
-#: src/components/selectors/Others/NoStock/NoStockSettings.js:25
-#: src/components/selectors/Others/PasswordReset/PasswordResetSettings.js:30
-#: src/components/selectors/Others/PaymentGateway/PaymentGatewaySettings.js:28
-#: src/components/selectors/Others/ResetPasswordWP/ResetPasswordWPSetting.js:28
-#: src/components/selectors/Others/ResetPasswordWP/ResetPasswordWPSetting.js:39
-#: src/components/selectors/WoCommerce/BillingAddress/BillingAddressSettings.js:23
-#: src/components/selectors/WoCommerce/BillingShippingCombine/BillingShippingSettings.js:23
-#: src/components/selectors/WoCommerce/CustomerNote/CustomerNoteSettings.js:28
-#: src/components/selectors/WoCommerce/OrderItem/OrderItemSettings.js:54
-#: src/components/selectors/WoCommerce/ShippingAddress/ShippingAddressSettings.js:22
-#: src/components/selectors/WoCommerce/ShippingAddress/ShippingAddressSettings.js:25
-msgid "Margin"
-msgstr ""
-
-#: src/components/selectors/Basic/Button/ButtonSettings.js:36
-#: src/components/selectors/Basic/Container/ContainerSettings.js:28
-#: src/components/selectors/Basic/Container_v2/ContainerSettings.js:31
-#: src/components/selectors/Basic/EmailHeading/EmailHeadingSettings.js:32
-#: src/components/selectors/Basic/Footer/FooterSettings.js:39
-#: src/components/selectors/Basic/ImageBox/ImageBoxSettings.js:40
-#: src/components/selectors/Basic/ImageUpload/ImageUploadSettings.js:38
-#: src/components/selectors/Basic/Socials_v2/SocialSetting.js:45
-#: src/components/selectors/Basic/SubTitle/SubTitleSettings.js:31
-#: src/components/selectors/Basic/Text/TextSettings.js:25
-#: src/components/selectors/Basic/VideoBlock/VideoBlockSettings.js:24
-#: src/components/selectors/CanvasContainer/CanvasContainerSettings.js:14
-#: src/components/selectors/CanvasContainer/CanvasContainerSettings.js:17
-#: src/components/selectors/General/Columns/ColumnSettings.js:39
-#: src/components/selectors/General/Row/ColumnSettings.js:25
-#: src/components/selectors/General/Row/RowSettings.js:29
-#: src/components/selectors/General/Row_v2/ColumnSettings.js:25
-#: src/components/selectors/General/Row_v2/RowSettings.js:31
-#: src/components/selectors/Others/AccountReg/AccountRegSettings.js:27
-#: src/components/selectors/Others/BackOrder/BackOrderSettings.js:25
-#: src/components/selectors/Others/LowStock/LowStockSettings.js:26
-#: src/components/selectors/Others/NewUserRegWP/NewUserRegSettings.js:31
-#: src/components/selectors/Others/NoStock/NoStockSettings.js:26
-#: src/components/selectors/Others/PasswordReset/PasswordResetSettings.js:29
-#: src/components/selectors/Others/PaymentGateway/PaymentGatewaySettings.js:27
-#: src/components/selectors/Others/ResetPasswordWP/ResetPasswordWPSetting.js:27
-#: src/components/selectors/Others/ResetPasswordWP/ResetPasswordWPSetting.js:40
-#: src/components/selectors/WoCommerce/BillingAddress/BillingAddressSettings.js:24
-#: src/components/selectors/WoCommerce/BillingShippingCombine/BillingShippingSettings.js:24
-#: src/components/selectors/WoCommerce/CustomerNote/CustomerNoteSettings.js:27
-#: src/components/selectors/WoCommerce/OrderItem/OrderItemSettings.js:53
-#: src/components/selectors/WoCommerce/OrderItem/style/Style2Settings.js:20
-#: src/components/selectors/WoCommerce/ShippingAddress/ShippingAddressSettings.js:23
-#: src/components/selectors/WoCommerce/ShippingAddress/ShippingAddressSettings.js:26
-msgid "Padding"
-msgstr ""
-
-#: src/components/selectors/Basic/Button/ButtonSettings.js:37
-#: src/components/selectors/Basic/Container/ContainerSettings.js:29
-#: src/components/selectors/Basic/Container_v2/ContainerSettings.js:37
-#: src/components/selectors/Basic/ImageUpload/ImageUploadSettings.js:27
-#: src/components/selectors/Basic/Socials/SocialSetting.js:35
-#: src/components/selectors/Basic/Socials_v2/SocialSetting.js:40
-#: src/components/selectors/General/Columns/ColumnSettings.js:40
-#: src/components/selectors/General/Divider/DividerSettings.js:21
-#: src/components/selectors/General/Row/ColumnSettings.js:26
-#: src/components/selectors/General/Row/RowSettings.js:24
-#: src/components/selectors/General/Row_v2/ColumnSettings.js:26
-#: src/components/selectors/General/Row_v2/RowSettings.js:25
-msgid "Alignment"
-msgstr ""
-
-#: src/components/selectors/Basic/Button/ButtonSettings.js:39
-msgid "Border"
-msgstr ""
-
-#: src/components/selectors/Basic/Button/ButtonSettings.js:40
-msgid "Use Width"
-msgstr ""
-
-#: src/components/selectors/Basic/Button/ButtonSettings.js:41
-msgid "Fill"
-msgstr ""
-
-#: src/components/selectors/Basic/Button/ButtonSettings.js:43
-#: src/components/selectors/General/Divider/DividerSettings.js:19
-msgid "Width"
-msgstr ""
-
-#: src/components/selectors/Basic/Container/ContainerSettings.js:23
-#: src/components/selectors/Basic/Container_v2/ContainerSettings.js:26
-#: src/components/selectors/Basic/EmailHeading/EmailHeadingSettings.js:34
-#: src/components/selectors/Basic/List/ListSettings.js:26
-#: src/components/selectors/CanvasContainer/CanvasContainerSettings.js:12
-#: src/components/selectors/General/Columns/ColumnSettings.js:35
-#: src/components/selectors/General/Divider/DividerSettings.js:15
-#: src/components/selectors/General/Row/ColumnSettings.js:21
-#: src/components/selectors/General/Row/RowSettings.js:22
-#: src/components/selectors/General/Row_v2/ColumnSettings.js:21
-#: src/components/selectors/General/Row_v2/RowSettings.js:23
-#: src/components/selectors/General/Space/SpaceSettings.js:13
-#: src/components/selectors/Others/NewUserRegWP/NewUserRegSettings.js:26
-#: src/components/selectors/Others/ResetPasswordWP/ResetPasswordWPSetting.js:35
-msgid "Appearance"
-msgstr ""
-
-#: src/components/selectors/Basic/Container/ContainerSettings.js:26
-#: src/components/selectors/Basic/Container_v2/ContainerSettings.js:27
-#: src/components/selectors/Basic/EmailHeading/EmailHeadingSettings.js:33
-#: src/components/selectors/Basic/ImageUpload/ImageUploadSettings.js:28
-#: src/components/selectors/Basic/Socials/SocialSetting.js:34
-#: src/components/selectors/CanvasContainer/CanvasContainerSettings.js:16
-#: src/components/selectors/General/Columns/ColumnSettings.js:37
-#: src/components/selectors/General/Divider/DividerSettings.js:16
-#: src/components/selectors/General/Row/ColumnSettings.js:23
-#: src/components/selectors/General/Row/RowSettings.js:27
-#: src/components/selectors/General/Row_v2/ColumnSettings.js:23
-#: src/components/selectors/General/Row_v2/RowSettings.js:29
-#: src/components/selectors/Others/NewUserRegWP/NewUserRegSettings.js:29
-#: src/components/selectors/Others/ResetPasswordWP/ResetPasswordWPSetting.js:38
-msgid "Spacing"
-msgstr ""
-
-#: src/components/selectors/Basic/Container/ContainerSettings.js:30
-#: src/components/selectors/Basic/Container_v2/ContainerSettings.js:32
-#: src/components/selectors/Basic/Footer/FooterSettings.js:32
-#: src/components/selectors/Basic/ImageBox/ImageBoxSettings.js:34
-#: src/components/selectors/Basic/ImageBox/ImageBoxSettings.js:57
-#: src/components/selectors/General/Columns/ColumnSettings.js:41
-#: src/components/selectors/General/Row/ColumnSettings.js:27
-#: src/components/selectors/General/Row/RowSettings.js:25
-#: src/components/selectors/General/Row_v2/ColumnSettings.js:27
-msgid "Flex Direction"
-msgstr ""
-
-#: src/components/selectors/Basic/Container/ContainerSettings.js:31
-#: src/components/selectors/Basic/Container_v2/ContainerSettings.js:33
-#: src/components/selectors/Basic/Footer/FooterSettings.js:34
-#: src/components/selectors/Basic/ImageBox/ImageBoxSettings.js:35
-#: src/components/selectors/Basic/Socials/SocialSetting.js:36
-#: src/components/selectors/Basic/Socials_v2/SocialSetting.js:41
-#: src/components/selectors/General/Columns/ColumnSettings.js:42
-#: src/components/selectors/General/Row/ColumnSettings.js:28
-#: src/components/selectors/General/Row/RowSettings.js:26
-#: src/components/selectors/General/Row_v2/ColumnSettings.js:28
-#: src/components/selectors/General/Row_v2/index.js:73
-#: src/components/selectors/General/Row_v2/RowSettings.js:27
-msgid "Row"
-msgstr ""
-
-#: src/components/selectors/Basic/Container/ContainerSettings.js:32
-#: src/components/selectors/Basic/Container_v2/ContainerSettings.js:34
-#: src/components/selectors/Basic/Footer/FooterSettings.js:35
-#: src/components/selectors/Basic/ImageBox/ImageBoxSettings.js:37
-#: src/components/selectors/Basic/Socials/SocialSetting.js:37
-#: src/components/selectors/Basic/Socials_v2/SocialSetting.js:42
-#: src/components/selectors/General/Columns/ColumnSettings.js:43
-#: src/components/selectors/General/Columns/index.js:90
-#: src/components/selectors/General/Row/ColumnSettings.js:29
-#: src/components/selectors/General/Row/RowSettings.js:20
-#: src/components/selectors/General/Row_v2/ColumnSettings.js:29
-#: src/components/selectors/General/Row_v2/RowSettings.js:21
-#: src/components/selectors/General/Row_v2/RowSettings.js:28
-#: src/components/selectors/General/Row_v2/SingleColumn.js:49
-msgid "Column"
-msgstr ""
-
-#: src/components/selectors/Basic/Container/ContainerSettings.js:33
-#: src/components/selectors/Basic/Container_v2/ContainerSettings.js:36
-#: src/components/selectors/Basic/Footer/FooterSettings.js:36
-#: src/components/selectors/Basic/Socials/SocialSetting.js:39
-#: src/components/selectors/Basic/Socials_v2/SocialSetting.js:44
-#: src/components/selectors/General/Columns/ColumnSettings.js:45
-#: src/components/selectors/General/Divider/DividerSettings.js:22
-#: src/components/selectors/General/Row/ColumnSettings.js:31
-#: src/components/selectors/General/Row_v2/ColumnSettings.js:31
-msgid "Justify"
-msgstr ""
-
-#: src/components/selectors/Basic/Container/ContainerSettings.js:34
-#: src/components/selectors/Basic/Container_v2/ContainerSettings.js:35
-#: src/components/selectors/Basic/Footer/FooterSettings.js:37
-#: src/components/selectors/Basic/List/ListSettings.js:15
-#: src/components/selectors/Basic/Socials/SocialSetting.js:38
-#: src/components/selectors/Basic/Socials_v2/SocialSetting.js:43
-#: src/components/selectors/General/Columns/ColumnSettings.js:44
-#: src/components/selectors/General/Row/ColumnSettings.js:30
-#: src/components/selectors/General/Row_v2/ColumnSettings.js:30
-msgid "Align"
-msgstr ""
-
-#: src/components/selectors/Basic/Container/ContainerSettings.js:35
-#: src/components/selectors/Basic/Container_v2/ContainerSettings.js:42
-#: src/components/selectors/Basic/Footer/FooterSettings.js:25
-#: src/components/selectors/Basic/Socials_v2/SocialSetting.js:39
-#: src/components/selectors/Basic/SubTitle/SubTitleSettings.js:30
-#: src/components/selectors/General/Row/RowSettings.js:30
-#: src/components/selectors/General/Row_v2/RowSettings.js:32
-msgid "Space Between"
-msgstr ""
-
-#: src/components/selectors/Basic/Container/ContainerSettings.js:36
-#: src/components/selectors/Basic/Container_v2/ContainerSettings.js:39
-#: src/components/selectors/Basic/EmailHeading/EmailHeadingSettings.js:37
-#: src/components/selectors/Basic/ImageUpload/ImageUploadSettings.js:29
-#: src/components/selectors/General/Columns/ColumnSettings.js:46
-#: src/components/selectors/General/Row/ColumnSettings.js:32
-#: src/components/selectors/General/Row_v2/ColumnSettings.js:32
-#: src/components/selectors/Others/ResetPasswordWP/ResetPasswordWPSetting.js:41
-msgid "Border Style"
-msgstr ""
-
-#: src/components/selectors/Basic/Container_v2/ContainerSettings.js:38
-msgid "Radius"
-msgstr ""
-
-#: src/components/selectors/Basic/EmailHeading/EmailHeadingSettings.js:24
-msgid "This is heading"
-msgstr ""
-
-#: src/components/selectors/Basic/EmailHeading/EmailHeadingSettings.js:29
-#: src/components/selectors/Basic/ImageBox/ImageBoxSettings.js:49
-#: src/components/selectors/Basic/SubTitle/SubTitleSettings.js:27
-#: src/components/selectors/Basic/Text/TextSettings.js:30
-#: src/components/selectors/Others/AccountReg/AccountRegSettings.js:26
-#: src/components/selectors/Others/BackOrder/BackOrderSettings.js:22
-#: src/components/selectors/Others/LowStock/LowStockSettings.js:23
-#: src/components/selectors/Others/NewUserRegWP/NewUserRegSettings.js:23
-#: src/components/selectors/Others/NoStock/NoStockSettings.js:23
-#: src/components/selectors/Others/PasswordReset/PasswordResetSettings.js:28
-#: src/components/selectors/Others/PaymentGateway/PaymentGatewaySettings.js:26
-#: src/components/selectors/Others/ResetPasswordWP/ResetPasswordWPSetting.js:26
-#: src/components/selectors/Others/ResetPasswordWP/ResetPasswordWPSetting.js:33
-#: src/components/selectors/WoCommerce/BillingAddress/BillingAddressSettings.js:22
-#: src/components/selectors/WoCommerce/BillingShippingCombine/BillingShippingSettings.js:22
-#: src/components/selectors/WoCommerce/CustomerNote/CustomerNoteSettings.js:26
-#: src/components/selectors/WoCommerce/OrderItem/OrderItemSettings.js:57
-#: src/components/selectors/WoCommerce/ShippingAddress/ShippingAddressSettings.js:21
-msgid "Text Align"
-msgstr ""
-
-#: src/components/selectors/Basic/EmailHeading/EmailHeadingSettings.js:35
-#: src/components/selectors/Basic/Footer/FooterSettings.js:31
-#: src/components/selectors/Basic/Footer/FooterSettings.js:42
-#: src/components/selectors/Basic/SubTitle/SubTitleSettings.js:24
-#: src/components/selectors/Basic/Text/TextSettings.js:23
-#: src/components/selectors/Basic/VideoBlock/VideoBlockSettings.js:23
-#: src/components/selectors/Others/AccountReg/AccountRegSettings.js:24
-#: src/components/selectors/Others/BackOrder/BackOrderSettings.js:20
-#: src/components/selectors/Others/LowStock/LowStockSettings.js:21
-#: src/components/selectors/Others/NewUserRegWP/NewUserRegSettings.js:27
-#: src/components/selectors/Others/NoStock/NoStockSettings.js:21
-#: src/components/selectors/Others/PasswordReset/PasswordResetSettings.js:26
-#: src/components/selectors/Others/PaymentGateway/PaymentGatewaySettings.js:23
-#: src/components/selectors/Others/ResetPasswordWP/ResetPasswordWPSetting.js:24
-#: src/components/selectors/Others/ResetPasswordWP/ResetPasswordWPSetting.js:36
-#: src/components/selectors/WoCommerce/BillingAddress/BillingAddressSettings.js:21
-#: src/components/selectors/WoCommerce/BillingShippingCombine/BillingShippingSettings.js:21
-#: src/components/selectors/WoCommerce/CustomerNote/CustomerNoteSettings.js:25
-#: src/components/selectors/WoCommerce/OrderItem/OrderItemSettings.js:51
-#: src/components/selectors/WoCommerce/OrderItem/style/Style2Settings.js:18
-#: src/components/selectors/WoCommerce/ShippingAddress/ShippingAddressSettings.js:20
-msgid "Background Color"
-msgstr ""
-
-#: src/components/selectors/Basic/EmailHeading/EmailHeadingSettings.js:36
-#: src/components/selectors/Basic/ImageBox/ImageBoxSettings.js:45
-#: src/components/selectors/Basic/SubTitle/SubTitleSettings.js:28
-#: src/components/selectors/Basic/Text/TextSettings.js:26
-#: src/components/selectors/Others/BackOrder/BackOrderSettings.js:23
-#: src/components/selectors/Others/LowStock/LowStockSettings.js:24
-#: src/components/selectors/Others/NoStock/NoStockSettings.js:24
-#: src/components/selectors/WoCommerce/BillingAddress/BillingAddressSettings.js:26
-#: src/components/selectors/WoCommerce/BillingShippingCombine/BillingShippingSettings.js:26
-#: src/components/selectors/WoCommerce/ShippingAddress/ShippingAddressSettings.js:24
-msgid "Title Color"
-msgstr ""
-
-#: src/components/selectors/Basic/EmailHeading/EmailHeadingSettings.js:38
-#: src/components/selectors/Basic/Footer/FooterSettings.js:27
-msgid "Add Link"
-msgstr ""
-
-#: src/components/selectors/Basic/Footer/FooterSettings.js:26
-msgid "Company Name"
-msgstr ""
-
-#: src/components/selectors/Basic/Footer/FooterSettings.js:29
-msgid "Copyright Text"
-msgstr ""
-
-#: src/components/selectors/Basic/Footer/FooterSettings.js:30
-#: src/components/selectors/Basic/ImageUpload/ImageUploadSettings.js:40
-#: src/components/selectors/Basic/SubTitle/SubTitleSettings.js:23
-#: src/components/selectors/Basic/Text/TextSettings.js:22
-#: src/components/selectors/Others/BackOrder/BackOrderSettings.js:19
-#: src/components/selectors/Others/LowStock/LowStockSettings.js:20
-#: src/components/selectors/Others/NoStock/NoStockSettings.js:20
-#: src/components/selectors/WoCommerce/BillingAddress/BillingAddressSettings.js:20
-#: src/components/selectors/WoCommerce/BillingShippingCombine/BillingShippingSettings.js:18
-#: src/components/selectors/WoCommerce/OrderItem/OrderItemSettings.js:50
-#: src/components/selectors/WoCommerce/ShippingAddress/ShippingAddressSettings.js:19
-msgid "Wrapper"
-msgstr ""
-
-#: src/components/selectors/Basic/Footer/FooterSettings.js:33
-#: src/components/selectors/Basic/ImageBox/ImageBoxSettings.js:58
-msgid "Reverse Direction"
-msgstr ""
-
-#: src/components/selectors/Basic/Footer/FooterSettings.js:40
-msgid "Company"
-msgstr ""
-
-#: src/components/selectors/Basic/Footer/FooterSettings.js:43
-msgid "Copyright"
-msgstr ""
-
-#: src/components/selectors/Basic/HtmlCodeEditor/HtmlCodeEditorSettings.js:10
-#: src/components/selectors/Basic/HtmlCodeEditor/index.js:98
-msgid "HTML Code"
-msgstr ""
-
-#: src/components/selectors/Basic/HtmlCodeEditor/HtmlCodeEditorSettings.js:12
-#: src/components/selectors/Basic/HtmlCodeEditor/index.js:62
-msgid "Insert HTML Code"
-msgstr ""
-
-#: src/components/selectors/Basic/ImageBox/ImageBoxSettings.js:31
-msgid "Description"
-msgstr ""
-
-#: src/components/selectors/Basic/ImageBox/ImageBoxSettings.js:33
-msgid "Container Background"
-msgstr ""
-
-#: src/components/selectors/Basic/ImageBox/ImageBoxSettings.js:36
-msgid "Row Reverse"
-msgstr ""
-
-#: src/components/selectors/Basic/ImageBox/ImageBoxSettings.js:38
-msgid "Column Reverse"
-msgstr ""
-
-#: src/components/selectors/Basic/ImageBox/ImageBoxSettings.js:41
-#: src/components/selectors/Basic/VideoBlock/VideoBlockSettings.js:27
-msgid "Upload"
-msgstr ""
-
-#: src/components/selectors/Basic/ImageBox/ImageBoxSettings.js:44
-#: src/components/selectors/Basic/SubTitle/SubTitleSettings.js:20
-#: src/components/selectors/Others/BackOrder/BackOrderSettings.js:18
-#: src/components/selectors/Others/LowStock/LowStockSettings.js:19
-#: src/components/selectors/Others/NoStock/NoStockSettings.js:19
-#: src/components/selectors/WoCommerce/BillingAddress/BillingAddressSettings.js:19
-#: src/components/selectors/WoCommerce/BillingAddress/BillingAddressSettings.js:25
-#: src/components/selectors/WoCommerce/BillingShippingCombine/BillingShippingSettings.js:25
-#: src/components/selectors/WoCommerce/OrderItem/OrderItemSettings.js:55
-#: src/components/selectors/WoCommerce/OrderItem/style/Style2Settings.js:27
-#: src/components/selectors/WoCommerce/ShippingAddress/ShippingAddressSettings.js:18
-msgid "Title"
-msgstr ""
-
-#: src/components/selectors/Basic/ImageBox/ImageBoxSettings.js:51
-msgid "Description Color"
-msgstr ""
-
-#: src/components/selectors/Basic/ImageBox/ImageBoxSettings.js:52
-#: src/components/selectors/Basic/ImageUpload/ImageUploadSettings.js:39
-msgid "Image"
-msgstr ""
-
-#: src/components/selectors/Basic/ImageBox/ImageBoxSettings.js:53
-#: src/components/selectors/Basic/ImageUpload/ImageUploadSettings.js:34
-#: src/components/selectors/Basic/Socials_v2/SocialActionCard.js:100
-msgid "Redirect URL"
-msgstr ""
-
-#: src/components/selectors/Basic/ImageBox/ImageBoxSettings.js:54
-msgid "External Source"
-msgstr ""
-
-#: src/components/selectors/Basic/ImageBox/ImageBoxSettings.js:55
-#: src/components/selectors/Basic/Socials_v2/SocialActionCard.js:96
-msgid "URL"
-msgstr ""
-
-#: src/components/selectors/Basic/ImageBox/ImageBoxSettings.js:56
-msgid "Image URL"
-msgstr ""
-
-#: src/components/selectors/Basic/ImageBox/ImageBoxSettings.js:59
-msgid "Horizontal Align"
-msgstr ""
-
-#: src/components/selectors/Basic/ImageBox/ImageBoxSettings.js:60
-msgid "Vertical Align"
-msgstr ""
-
-#: src/components/selectors/Basic/ImageBox/ImageBoxSettings.js:61
-msgid "Enable Height & Width"
-msgstr ""
-
-#: src/components/selectors/Basic/ImageBox/ImageBoxSettings.js:64
-msgid "Show Button"
-msgstr ""
-
-#: src/components/selectors/Basic/ImageUpload/ImageUploadSettings.js:23
-#: src/components/selectors/Basic/Socials/SocialSetting.js:32
-#: src/components/selectors/General/Row/RowSettings.js:21
-#: src/components/selectors/General/Row_v2/RowSettings.js:22
-#: src/components/selectors/Others/ResetPasswordWP/ResetPasswordWPSetting.js:42
-msgid "Dimensions"
-msgstr ""
-
-#: src/components/selectors/Basic/ImageUpload/ImageUploadSettings.js:24
-#: src/components/selectors/Basic/VideoBlock/VideoBlockSettings.js:31
-msgid "External URL"
-msgstr ""
-
-#: src/components/selectors/Basic/ImageUpload/ImageUploadSettings.js:25
-#: src/components/selectors/Basic/ImageUpload/index.js:89
-msgid "Image Upload"
-msgstr ""
-
-#: src/components/selectors/Basic/ImageUpload/ImageUploadSettings.js:33
-msgid "Select Image"
-msgstr ""
-
-#: src/components/selectors/Basic/ImageUpload/ImageUploadSettings.js:36
-msgid "Alt Text"
-msgstr ""
-
-#: src/components/selectors/Basic/ImageUpload/ImageUploadSettings.js:37
-#: src/components/selectors/Others/PaymentGateway/PaymentGatewaySettings.js:16
-#: src/components/selectors/WoCommerce/OrderItem/style/Style2Settings.js:39
-msgid "Style"
-msgstr ""
-
-#: src/components/selectors/Basic/List/index.js:41
-msgid "List"
-msgstr ""
-
-#: src/components/selectors/Basic/List/ListSettings.js:11
-msgid "List Style"
-msgstr ""
-
-#: src/components/selectors/Basic/List/ListSettings.js:12
-msgid "List Style Type"
-msgstr ""
-
-#: src/components/selectors/Basic/List/ListSettings.js:17
-msgid "Center"
-msgstr ""
-
-#: src/components/selectors/Basic/List/ListSettings.js:19
-msgid "Weight"
-msgstr ""
-
-#: src/components/selectors/Basic/List/ListSettings.js:20
-msgid "Regular"
-msgstr ""
-
-#: src/components/selectors/Basic/List/ListSettings.js:21
-msgid "Medium"
-msgstr ""
-
-#: src/components/selectors/Basic/List/ListSettings.js:22
-msgid "Bold"
-msgstr ""
-
-#: src/components/selectors/Basic/List/ListSettings.js:28
-msgid "Shadow"
-msgstr ""
-
-#: src/components/selectors/Basic/Socials/index.js:12
-#: src/components/selectors/Basic/Socials_v2/SocialActionCard.js:98
-msgid "Facebook"
-msgstr ""
-
-#: src/components/selectors/Basic/Socials/index.js:19
-msgid "Twitter"
-msgstr ""
-
-#: src/components/selectors/Basic/Socials/index.js:25
-msgid "Whats App"
-msgstr ""
-
-#: src/components/selectors/Basic/Socials/index.js:32
-msgid "YouTube"
-msgstr ""
-
-#: src/components/selectors/Basic/Socials/index.js:40
-msgid "Instagram"
-msgstr ""
-
-#: src/components/selectors/Basic/Socials/index.js:94
-#: src/components/selectors/Basic/Socials_v2/index.js:48
-msgid "No icon selected"
-msgstr ""
-
-#: src/components/selectors/Basic/Socials/SocialSetting.js:31
-#: src/components/selectors/Basic/Socials_v2/SocialSetting.js:36
-msgid "Icons"
-msgstr ""
-
-#: src/components/selectors/Basic/Socials/SocialSetting.js:33
-#: src/components/selectors/Basic/Socials_v2/SocialSetting.js:38
-msgid "Icon Size"
-msgstr ""
-
-#: src/components/selectors/Basic/Socials_v2/SocialActionCard.js:23
-msgid "Please write a valid URL"
-msgstr ""
-
-#: src/components/selectors/Basic/Socials_v2/SocialActionCard.js:93
-msgid "Select an Icon"
-msgstr ""
-
-#: src/components/selectors/Basic/Socials_v2/SocialActionCard.js:97
-msgid "Add new"
-msgstr ""
-
-#: src/components/selectors/Basic/Socials_v2/SocialSetting.js:37
-msgid "Icon Style"
-msgstr ""
-
-#: src/components/selectors/Basic/SubTitle/SubTitleSettings.js:29
-msgid "SubTitle Color"
-msgstr ""
-
-#: src/components/selectors/Basic/Timer/index.js:123
-msgid "Timer"
-msgstr ""
-
-#: src/components/selectors/Basic/VideoBlock/index.js:67
-msgid "Play"
-msgstr ""
-
-#: src/components/selectors/Basic/VideoBlock/VideoBlockSettings.js:25
-msgid "Video URL"
-msgstr ""
-
-#: src/components/selectors/Basic/VideoBlock/VideoBlockSettings.js:26
-msgid "Video Style"
-msgstr ""
-
-#: src/components/selectors/Basic/VideoBlock/VideoBlockSettings.js:28
-msgid "Video Thumbnail"
-msgstr ""
-
-#: src/components/selectors/Basic/VideoBlock/VideoBlockSettings.js:32
-msgid "Upload Video"
-msgstr ""
-
-#: src/components/selectors/Basic/VideoBlock/VideoBlockSettings.js:33
-msgid "Icon"
-msgstr ""
-
-#: src/components/selectors/Basic/VideoBlock/VideoBlockSettings.js:34
-msgid "Size"
-msgstr ""
-
-#: src/components/selectors/Basic/VideoBlock/VideoBlockSettings.js:35
-msgid "Play Icon"
-msgstr ""
-
-#: src/components/selectors/CanvasContainer/index.js:116
-#: src/components/selectors/CanvasContainer/index.js:120
-#: src/components/selectors/CanvasContainer/index.js:149
-msgid "Invalid Widget Data."
-msgstr ""
-
-#: src/components/selectors/CanvasContainer/index.js:178
-#: src/components/selectors/Others/AccountReg/AccountRegSettings.js:20
-#: src/components/selectors/Others/NewUserRegWP/NewUserRegSettings.js:33
-#: src/components/selectors/Others/PasswordReset/PasswordResetSettings.js:22
-#: src/components/selectors/Others/ResetPasswordWP/ResetPasswordWPSetting.js:20
-#: src/components/selectors/WoCommerce/CustomerNote/CustomerNoteSettings.js:21
-#: src/components/selectors/WoCommerce/OrderItem/OrderItemSettings.js:58
-msgid "Body"
-msgstr ""
-
-#: src/components/selectors/General/Columns/ColumnNoContent.js:19
-msgid "No content here."
-msgstr ""
-
-#: src/components/selectors/General/Columns/ColumnNoContent.js:19
-msgid "Drag content from left."
-msgstr ""
-
-#: src/components/selectors/General/Divider/DividerSettings.js:14
-#: src/components/selectors/General/Space/SpaceSettings.js:11
-#: src/components/selectors/Others/NewUserRegWP/NewUserRegSettings.js:18
-msgid "Dimension"
-msgstr ""
-
-#: src/components/selectors/General/Divider/DividerSettings.js:20
-#: src/components/selectors/General/Space/SpaceSettings.js:12
-msgid "Height"
-msgstr ""
-
-#: src/components/selectors/General/Row/EmptyContent.js:4
-#: src/components/selectors/General/Row_v2/EmptyContent.js:5
-msgid "No content here-Drag content from widgets"
-msgstr ""
-
-#: src/components/selectors/General/Row/index.js:33
-#: src/components/selectors/General/Row_v2/index.js:16
-msgid "No column here-Add column from setting"
-msgstr ""
-
-#: src/components/selectors/General/Row/RowSettings.js:19
-#: src/components/selectors/General/Row_v2/RowSettings.js:20
-msgid "Add Column"
-msgstr ""
-
-#: src/components/selectors/General/Row_v2/RowSettings.js:26
-msgid "Direction"
-msgstr ""
-
-#: src/components/selectors/Others/AccountReg/AccountRegSettings.js:19
-#: src/components/selectors/Others/NewUserRegWP/NewUserRegSettings.js:36
-#: src/components/selectors/Others/PasswordReset/PasswordResetSettings.js:21
-#: src/components/selectors/Others/PaymentGateway/PaymentGatewaySettings.js:17
-#: src/components/selectors/Others/ResetPasswordWP/ResetPasswordWPSetting.js:19
-#: src/components/selectors/WoCommerce/CustomerNote/CustomerNoteSettings.js:20
-msgid "Greetings"
-msgstr ""
-
-#: src/components/selectors/Others/AccountReg/AccountRegSettings.js:21
-msgid "Visit Site Link"
-msgstr ""
-
-#: src/components/selectors/Others/AccountReg/AccountRegSettings.js:22
-msgid "New Password Link"
-msgstr ""
-
-#: src/components/selectors/Others/AccountReg/AccountRegSettings.js:25
-#: src/components/selectors/Others/BackOrder/BackOrderSettings.js:26
-#: src/components/selectors/Others/NewUserRegWP/NewUserRegSettings.js:28
-#: src/components/selectors/Others/NewUserRegWP/NewUserRegSettings.js:35
-#: src/components/selectors/Others/NoStock/NoStockSettings.js:28
-#: src/components/selectors/Others/PasswordReset/PasswordResetSettings.js:27
-#: src/components/selectors/Others/PaymentGateway/PaymentGatewaySettings.js:24
-#: src/components/selectors/Others/ResetPasswordWP/ResetPasswordWPSetting.js:25
-#: src/components/selectors/Others/ResetPasswordWP/ResetPasswordWPSetting.js:37
-#: src/components/selectors/WoCommerce/CustomerNote/CustomerNoteSettings.js:24
-#: src/components/selectors/WoCommerce/OrderItem/OrderItemSettings.js:56
-msgid "Text Color"
-msgstr ""
-
-#: src/components/selectors/Others/AccountReg/AccountRegSettings.js:29
-msgid "Customer Register Style"
-msgstr ""
-
-#: src/components/selectors/Others/BackOrder/BackOrderSettings.js:27
-#: src/components/selectors/Others/LowStock/LowStockSettings.js:27
-#: src/components/selectors/Others/NoStock/NoStockSettings.js:27
-#: src/components/selectors/WoCommerce/BillingAddress/BillingAddressSettings.js:27
-#: src/components/selectors/WoCommerce/BillingShippingCombine/BillingShippingSettings.js:27
-#: src/components/selectors/WoCommerce/ShippingAddress/ShippingAddressSettings.js:27
-msgid "Info"
-msgstr ""
-
-#: src/components/selectors/Others/BackOrder/index.js:19
-#: src/components/selectors/Others/LowStock/index.js:19
-#: src/components/selectors/Others/NoStock/index.js:21
-msgid "Product id"
-msgstr ""
-
-#: src/components/selectors/Others/BackOrder/index.js:20
-#: src/components/selectors/Others/LowStock/index.js:20
-#: src/components/selectors/Others/NoStock/index.js:22
-msgid "Product name"
-msgstr ""
-
-#: src/components/selectors/Others/BackOrder/index.js:21
-#: src/components/selectors/Others/LowStock/index.js:21
-#: src/components/selectors/Others/NoStock/index.js:23
-msgid "Product status"
-msgstr ""
-
-#: src/components/selectors/Others/BackOrder/index.js:22
-#: src/components/selectors/Others/LowStock/index.js:22
-#: src/components/selectors/Others/NoStock/index.js:24
-msgid "Product price"
-msgstr ""
-
-#: src/components/selectors/Others/BackOrder/index.js:23
-#: src/components/selectors/Others/LowStock/index.js:23
-#: src/components/selectors/Others/NoStock/index.js:25
-msgid "Product quantity"
-msgstr ""
-
-#: src/components/selectors/Others/BackOrder/index.js:24
-#: src/components/selectors/Others/LowStock/index.js:24
-#: src/components/selectors/Others/NoStock/index.js:26
-msgid "Product description"
-msgstr ""
-
-#: src/components/selectors/Others/BackOrder/index.js:25
-#: src/components/selectors/Others/LowStock/index.js:25
-#: src/components/selectors/Others/NoStock/index.js:27
-msgid "Back order status"
-msgstr ""
-
-#: src/components/selectors/Others/BackOrder/index.js:26
-msgid "Benie with Logo"
-msgstr ""
-
-#: src/components/selectors/Others/BackOrder/index.js:27
-msgid "On Backorder"
-msgstr ""
-
-#: src/components/selectors/Others/BackOrder/index.js:28
-#: src/components/selectors/Others/NoStock/index.js:31
-msgid "This is a simple product."
-msgstr ""
-
-#: src/components/selectors/Others/BackOrder/index.js:29
-#: src/components/selectors/Others/LowStock/index.js:30
-#: src/components/selectors/Others/NoStock/index.js:32
-msgid "Notify"
-msgstr ""
-
-#: src/components/selectors/Others/LowStock/index.js:26
-#: src/components/selectors/Others/NoStock/index.js:28
-msgid "Low stock amount"
-msgstr ""
-
-#: src/components/selectors/Others/LowStock/index.js:27
-msgid "V-Neck T-Shirt"
-msgstr ""
-
-#: src/components/selectors/Others/LowStock/index.js:28
-msgid "In Stock"
-msgstr ""
-
-#: src/components/selectors/Others/LowStock/index.js:29
-msgid "This is a simple product"
-msgstr ""
-
-#: src/components/selectors/Others/NewUserRegWP/index.js:50
-msgid "User Email :"
-msgstr ""
-
-#: src/components/selectors/Others/NewUserRegWP/index.js:56
-msgid "Click and Reset"
-msgstr ""
-
-#: src/components/selectors/Others/NewUserRegWP/index.js:69
-msgid "User Register"
-msgstr ""
-
-#: src/components/selectors/Others/NewUserRegWP/NewUserRegSettings.js:25
-msgid "Additional Field"
-msgstr ""
-
-#: src/components/selectors/Others/NewUserRegWP/NewUserRegSettings.js:32
-msgid "Additional Style"
-msgstr ""
-
-#: src/components/selectors/Others/NoStock/index.js:29
-msgid "Benie"
-msgstr ""
-
-#: src/components/selectors/Others/NoStock/index.js:30
-msgid "Out of Stock"
-msgstr ""
-
-#: src/components/selectors/Others/PasswordReset/PasswordResetSettings.js:25
-#: src/components/selectors/Others/ResetPasswordWP/ResetPasswordWPSetting.js:23
-msgid "Password Reset Style"
-msgstr ""
-
-#: src/components/selectors/Others/PasswordReset/PasswordResetSettings.js:31
-#: src/components/selectors/Others/ResetPasswordWP/ResetPasswordWPSetting.js:29
-msgid "For this reason"
-msgstr ""
-
-#: src/components/selectors/Others/PaymentGateway/PaymentGatewaySettings.js:18
-msgid "Body Text"
-msgstr ""
-
-#: src/components/selectors/Others/PaymentGateway/PaymentGatewaySettings.js:19
-msgid "Info Text"
-msgstr ""
-
-#: src/components/selectors/Others/PaymentGateway/PaymentGatewaySettings.js:20
-msgid "Link Text"
-msgstr ""
-
-#: src/components/selectors/Others/PaymentGateway/PaymentGatewaySettings.js:21
-msgid "Footer Text"
-msgstr ""
-
-#: src/components/selectors/Others/PaymentGateway/PaymentGatewaySettings.js:22
-msgid "Payment Gateway Style"
-msgstr ""
-
-#: src/components/selectors/Others/PaymentGateway/PaymentGatewaySettings.js:25
-msgid "Link Color"
-msgstr ""
-
-#: src/components/selectors/Others/ResetPasswordWP/index.js:54
-msgid "Click here to reset your password."
-msgstr ""
-
-#: src/components/selectors/WoCommerce/BillingShippingCombine/BillingShippingSettings.js:19
-msgid "Billing Title"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/BillingShippingCombine/BillingShippingSettings.js:20
-msgid "Shipping Title"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/BillingShippingCombine/index.js:173
-msgid "Billing & Shipping Address"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/CustomerNote/CustomerNoteSettings.js:23
-msgid "Customer Note Style"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/OrderItem/OrderItemSettings.js:28
-#: src/components/selectors/WoCommerce/OrderItem/style/Style2Settings.js:17
-msgid "Header"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/OrderItem/OrderItemSettings.js:29
-msgid "Order Item Style"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/OrderItem/OrderItemSettings.js:30
-msgid "Style 1"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/OrderItem/OrderItemSettings.js:31
-msgid "Style 2"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/OrderItem/OrderItemSettings.js:32
-msgid "Style 3"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/OrderItem/OrderItemSettings.js:33
-msgid "Enable Header"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/OrderItem/OrderItemSettings.js:34
-msgid "Show Date"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/OrderItem/OrderItemSettings.js:35
-msgid "Show Time"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/OrderItem/OrderItemSettings.js:36
-msgid "Product"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/OrderItem/OrderItemSettings.js:37
-#: src/components/selectors/WoCommerce/OrderItem/style/Style2Settings.js:29
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:30
-msgid "Quantity"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/OrderItem/OrderItemSettings.js:38
-#: src/components/selectors/WoCommerce/OrderItem/style/Style2Settings.js:30
-msgid "Price"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/OrderItem/OrderItemSettings.js:39
-msgid "Show Purchase Note"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/OrderItem/OrderItemSettings.js:40
-msgid "Purchase Note"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/OrderItem/OrderItemSettings.js:41
-msgid "Subtotal"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/OrderItem/OrderItemSettings.js:42
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:38
-msgid "Total"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/OrderItem/OrderItemSettings.js:43
-msgid "Note"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/OrderItem/OrderItemSettings.js:44
-msgid "Order"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/OrderItem/OrderItemSettings.js:45
-msgid "Order Summary"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/OrderItem/OrderItemSettings.js:46
-msgid "Shipping"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/OrderItem/OrderItemSettings.js:47
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:37
-msgid "Payment Method"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/OrderItem/OrderItemSettings.js:48
-msgid "Order Fully Refunded"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/OrderItem/OrderItemSettings.js:49
-msgid "Partially Refunded Amount"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/OrderItem/style/Style2Settings.js:21
-msgid "Products"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/OrderItem/style/Style2Settings.js:22
-msgid "Enable Separator"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/OrderItem/style/Style2Settings.js:23
-msgid "Separator Style"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/OrderItem/style/Style2Settings.js:24
-msgid "Separator Width"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/OrderItem/style/Style2Settings.js:25
-msgid "Separator Color"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/OrderItem/style/Style2Settings.js:26
-msgid "Product Item"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/OrderItem/style/Style2Settings.js:28
-msgid "SubTitle"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/OrderItem/style/Style2Settings.js:31
-msgid "Billing Info"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/OrderItem/style/Style2Settings.js:33
-msgid "Width (%)"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/OrderItem/style/Style2Settings.js:34
-msgid "Gap (px)"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/OrderItem/style/Style2Settings.js:35
-msgid "Billing Info Item"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/OrderItem/style/Style2Settings.js:36
-msgid "Billing Info Title"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/OrderItem/style/Style2Settings.js:37
-msgid "Billing Info Value"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/OrderItem/style/Style2Settings.js:38
-msgid "Billing Info Total Title"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/OrderItemDownload/index.js:57
-msgid "Downloadable Product"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/OrderItemDownload/index.js:63
-msgid "Download.doc"
-msgstr ""
-
-#: src/components/selectors/WoCommerce/OrderItemDownload/index.js:80
-msgid "Order Item Download"
-msgstr ""
-
-#: src/libs/common/EmailKitModal.js:15
-#: src/libs/common/EmailKitModalContent/ModalContent.js:50
-msgid "Cancel"
-msgstr ""
-
-#: src/libs/common/EmailKitModal.js:16
-msgid "Ok"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ModalContent.js:38
-msgid "Email address for test."
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ModalContent.js:39
-msgid "Your alterations will not be saved."
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ModalContent.js:40
-msgid "Sending"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ModalContent.js:41
-msgid "Send Email"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ModalContent.js:47
-msgid "Leave"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ModalContent.js:48
-msgid "Resetting"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ModalContent.js:49
-msgid "Replace"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ProModalContent.js:20
-msgid "Use Premium Features"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/SaveAsTemplateModalContent.js:33
-msgid "Library"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/SaveAsTemplateModalContent.js:34
-msgid "Save Your Email to Library"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/SaveAsTemplateModalContent.js:35
-msgid "Learn more about EmailKit Library"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/SaveAsTemplateModalContent.js:36
-msgid "Click Here"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:11
-msgid "Site Url"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:12
-msgid "User Name"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:13
-msgid "User Email"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:14
-msgid "User Login"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:15
-msgid "Site Name"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:16
-msgid "Display Name"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:17
-msgid "Current User Email"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:18
-msgid "App Name"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:26
-msgid "Order Id"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:27
-msgid "Order Number"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:28
-msgid "Order Status"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:29
-msgid "Billing Name"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:31
-msgid "Order Currency"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:32
-msgid "Shipping Total"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:33
-msgid "Order Subtotal"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:34
-msgid "Shipping Tax Total"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:35
-msgid "Order Date"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:36
-msgid "Shipping Method"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:39
-msgid "Billing First Name"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:40
-msgid "Billing Last name"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:41
-msgid "billing_company"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:42
-msgid "Billing Address 1"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:43
-msgid "Billing Address 2"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:44
-msgid "Billing City"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:45
-msgid "Billing State"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:46
-msgid "Billing Postcode"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:47
-msgid "Billing Country"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:48
-msgid "Billing Email"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:49
-msgid "Billing Phone Number"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:50
-msgid "Shipping First Name"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:51
-msgid "Shipping Last Name"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:52
-msgid "Shipping Company"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:53
-msgid "Shipping Phone Number"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:54
-msgid "Shipping Address 1"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:55
-msgid "Shipping Address 2"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:56
-msgid "Shipping City"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:57
-msgid "Shipping State"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:58
-msgid "Shipping Postcode"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:59
-msgid "Shipping Country"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:61
-msgid "Product Name"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:68
-msgid "Gateway Title"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:69
-msgid "Gateway Settings URL"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:70
-msgid "Admin Username"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:71
-msgid "Admin Email"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:154
-msgid "Copied"
-msgstr ""
-
-#: src/libs/common/EmailKitModalContent/ShortCodeModalContent.js:155
-msgid "No shortcode data found in this section"
-msgstr ""
-
-#: src/libs/common/InputAction.js:21
-msgid "Please enter a valid URL"
-msgstr ""
-
-#: src/libs/common/InputAction.js:39
-msgid "Enter Link"
 msgstr ""

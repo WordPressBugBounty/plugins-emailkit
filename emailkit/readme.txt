@@ -2,9 +2,9 @@
 
 Contributors: Ataurr, XpeedStudio
 Tags: Email Template, WordPress Email Builder, WordPress email customizer, WooCommerce email customizer, WooCommerce email template customizer, Email Customizer
-Tested up to: 7.1
+Tested up to: 7.2
 Requires at least: 6.0
-Stable tag: 1.7.0
+Stable tag: 1.7.1
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -182,6 +182,14 @@ RoxSlider - It is a powerful tool for slider creation. You can design stunning s
 Visit [Wpmet](https://wpmet.com/) to learn more about how to get the best of WordPress with [Tutorials, Tips & Tricks](https://wpmet.com/blog)!
 
 == Changelog ==
+Version 1.7.1 - 23/12/2026
+Added: Customer Cancelled Order email template type.
+Improved: Editor restructured to follow WordPress.org plugin guidelines.
+Improved: Promotional plugin icons are now bundled locally.
+Improved: Security hardening and coding standards.
+Fixed: Template title being cleared on quick edit and bulk edit.
+Fixed: Broken attributes in the onboarding switch control.
+
 Version 1.7.0 - 03/11/2026
 Added: Shortcode support to the Footer Widget. 
 Added: Text editor support to the Text and Footer widgets. 

@@ -17,7 +17,7 @@ class CompletedOrder
 
 		$args = array(
 			'post_type'  => 'emailkit',
-			'meta_query' => array(
+			'meta_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Finds the active EmailKit template for this email type; template type and status are stored only as post meta, so a meta_query is required and the result set is a handful of CPT posts.
 				array(
 					'key'   => 'emailkit_template_type',
 					'value' => EmailLists::COMPLETED_ORDER,
@@ -135,7 +135,11 @@ class CompletedOrder
 				
 			$pre_header_template = get_post_meta($query->posts[0]->ID, 'emailkit_email_preheader', true);
 			$pre_header = str_replace(array_keys(Utils::transform_details_keys($details)), array_values(Utils::transform_details_keys($details)), $pre_header_template);
-			$pre_header = !empty($pre_header) ? $pre_header : esc_html__(sprintf( 'order #%1$s is  completed', $order_id ), "emailkit");
+			$pre_header = !empty($pre_header) ? $pre_header : sprintf(
+					/* translators: %1$s: order ID. */
+					esc_html__( 'order #%1$s is completed', 'emailkit' ),
+					$order_id
+				);
 			$subject_template = get_post_meta($query->posts[0]->ID, 'emailkit_email_subject', true);
       		$subject = str_replace(array_keys(Utils::transform_details_keys($details)), array_values(Utils::transform_details_keys($details)), $subject_template);
 			$subject = !empty($subject) ? $subject . ' - ' . $pre_header : sprintf(

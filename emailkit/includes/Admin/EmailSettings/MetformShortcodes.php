@@ -157,7 +157,7 @@ class MetformShortcodes
             'post_type'      => 'emailkit',
             'posts_per_page' => 1,
             'fields'         => 'ids', // Only retrieve post IDs for efficiency
-            'meta_query'     => [
+            'meta_query'     => [ // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Lists the EmailKit templates registered for MetForm emails by their template type meta.
                 'relation' => 'OR',
                 [
                     'relation' => 'AND',

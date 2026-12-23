@@ -6,7 +6,7 @@
  * Description: EmailKit is the most-complete drag-and-drop Email template builder.
  * Author: wpmet
  * Author URI: https://wpmet.com
- * Version: 1.7.0
+ * Version: 1.7.1
  * Text Domain: emailkit
  * License:  GPLv3
  * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
@@ -40,7 +40,6 @@ final class EmailKit
         register_deactivation_hook(__FILE__, [$this,'deactivate_emailkit']);
 
         add_action('plugins_loaded', [$this, 'init_plugin'], 112);
-        add_action('init', [$this, 'load_textdomain'], 0);
         add_action('init', [$this, 'init_promotional'], 10);
         add_action( 'admin_enqueue_scripts',[$this, 'emailkit_global_assets'] );
     }
@@ -70,7 +69,7 @@ final class EmailKit
      */
     public function define_constants()
     {
-        define('EMAILKIT_VERSION', '1.7.0');
+        define('EMAILKIT_VERSION', '1.7.1');
         define('EMAILKIT_TEXTDOMAIN', 'emailkit');
         define('EMAILKIT_FILE', __FILE__);
         define('EMAILKIT_PATH', __DIR__);
@@ -95,16 +94,6 @@ final class EmailKit
         new EmailKit\Admin();
 
         do_action('emailkit/after_loaded');
-    }
-
-    /**
-     * Load the plugin translations
-     *
-     * @return void
-     */
-    public function load_textdomain()
-    {
-        load_plugin_textdomain('emailkit', false, dirname(plugin_basename(EMAILKIT_FILE)) . '/languages');
     }
 
     /**

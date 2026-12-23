@@ -1,3 +1,8 @@
+<?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly.
+}
+?>
 <div class="form-group emailkit-admin-input-text emailkit-admin-input-text-<?php echo esc_attr(self::strify($name)); ?>">
     <label for="emailkit-admin-option-text<?php echo esc_attr(self::strify($name)); ?>">
         <?php echo esc_html($label); ?>

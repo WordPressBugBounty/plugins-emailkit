@@ -18,7 +18,7 @@ class CustomerNote
     {
         $args = [
             'post_type'  => 'emailkit',
-            'meta_query' => [
+            'meta_query' => [ // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Finds the active EmailKit template for this email type; template type and status are stored only as post meta, so a meta_query is required and the result set is a handful of CPT posts.
                 [
                     'key'   => 'emailkit_template_type',
                     'value' => EmailLists::CUSTOMER_NOTE,

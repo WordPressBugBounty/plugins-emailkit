@@ -73,6 +73,7 @@ class Admin
         new Admin\Emails\Woocommerce\NewOrder();
         new Admin\Emails\Woocommerce\ProcessingOrder();
         new Admin\Emails\Woocommerce\CancelledOrder();
+        new Admin\Emails\Woocommerce\CancelledOrderCustomer();
         new Admin\Emails\Woocommerce\FailedOrder();
         new Admin\Emails\Woocommerce\FailedOrderCustomer();
         new Admin\Emails\Woocommerce\OrderOnHold();

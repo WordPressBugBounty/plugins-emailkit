@@ -1,9 +1,14 @@
+<?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly.
+}
+?>
 <div class="attr-input attr-input-switch <?php echo esc_attr($class); ?>">
 <?php
     // note:
     // $options['large_img'] $options['icon'] $options['small_img'] self::strify($name) $label $value
     // $options['checked'] true / false
-    $no_demo = [
+    $emailkit_no_demo = [
         'sticky-content',
         'nav-menu',
         'header-info',
@@ -26,8 +31,8 @@
 
             <?php 
             if(isset($attr)){
-                foreach($attr as $k => $v){
-                    echo esc_attr("$k='$v'");
+                foreach($attr as $emailkit_attr_key => $emailkit_attr_val){
+                    echo esc_attr( $emailkit_attr_key ) . "='" . esc_attr( $emailkit_attr_val ) . "' ";
                 }
             }
             ?>
@@ -41,12 +46,11 @@
        
     </div>
     <?php 
-    $slug = 'elementskit/';
-    if( !in_array($value, $no_demo) ) :
-        if($value === 'parallax'){
-            $value = 'effects';
-        }
+    $emailkit_slug = 'elementskit/';
+    if( !in_array($value, $emailkit_no_demo) ) :
+        // Demo pages for the parallax widget live under the "effects" slug.
+        $emailkit_demo_slug = ($value === 'parallax') ? 'effects' : $value;
     ?>
-        <a target="_blank" href="https://wpmet.com/plugin/<?php echo esc_attr($slug) . esc_attr($value); ?>/" class="emailkit-admin-demo-tooltip"><i class="fa fa-laptop"></i><?php esc_html_e('View Demo', 'emailkit'); ?></a>
+        <a target="_blank" href="https://wpmet.com/plugin/<?php echo esc_attr($emailkit_slug) . esc_attr($emailkit_demo_slug); ?>/" class="emailkit-admin-demo-tooltip"><i class="fa fa-laptop"></i><?php esc_html_e('View Demo', 'emailkit'); ?></a>
     <?php endif; ?>
 </div>

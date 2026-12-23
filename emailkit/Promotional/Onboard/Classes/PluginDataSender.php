@@ -13,26 +13,19 @@ class PluginDataSender {
 
 	private $installedPlugins = [];
 	private $themes = [];
-	private $activatedPlugins = [];
 
 	public function __construct() {
-		$this->set_activated_plugins();
+		if ( ! function_exists( 'is_plugin_active' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+
 		$this->set_installed_plugins();
 		$this->setThemes();
 	}
 
-	private function set_activated_plugins() {
-		foreach ( apply_filters( 'active_plugins', get_option( 'active_plugins' ) ) as $plugin ) {
-			array_push( $this->activatedPlugins, $plugin );
-		}
-	}
-
 	private function set_installed_plugins() {
 		foreach ( get_plugins() as $key => $plugin ) {
-			$status = false;
-			if ( in_array( $key, $this->activatedPlugins ) ) {
-				$status = true;
-			}
+			$status = is_plugin_active( $key );
 			array_push( $this->installedPlugins, [
 				'name'      => $plugin['Name'],
 				'version'   => $plugin['Version'],
@@ -89,7 +82,8 @@ class PluginDataSender {
 
 	public function get_data() {
 		return [
-			'email'           =>  sanitize_text_field(wp_unslash($_POST['settings']['newsletter_email'])),
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce is verified by the caller, Onboard::ajax_action(), before this runs.
+			'email'           => isset($_POST['settings']['newsletter_email']) ? sanitize_text_field(wp_unslash($_POST['settings']['newsletter_email'])) : '',
 			'environment_id'	  => Onboard::ENVIRONMENT_ID,
 			"domain"              => get_site_url(),
 			"total_user"          => count_users()['total_users'],

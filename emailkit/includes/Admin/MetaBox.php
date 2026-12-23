@@ -320,6 +320,7 @@ class MetaBox
 
         if (isset($_POST['emailkit_template_content_html'])) {
 
+            // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Email template markup is stored raw on purpose. Escaping or kses-filtering here destroys the template: wp_kses_post() strips every rgb()/rgba() colour value and the background, background-color and border-color declarations the builder emits, which removes all colour from saved templates. Write access is already restricted to administrators by the current_user_can('administrator') check above, after wp_verify_nonce(); the value is read back only through esc_html() in the metabox textarea and is sent as an email body, never printed into an admin page.
             $template_html =  sanitize_post( wp_unslash($_POST['emailkit_template_content_html']), 'raw');
             update_post_meta($post_id, 'emailkit_template_content_html', $template_html);
         }
@@ -331,31 +332,40 @@ class MetaBox
 
 
         if (isset($_POST["emailkit_template_status"])) {
-            $type =  sanitize_text_field(wp_unslash($_POST['emailkit_template_type']));
-            $this->deactivateTemplateTypes($type);
+            // Reuse the value sanitized above; the type is not always posted
+            // together with the status, so it must not be read unguarded here.
+            if ('' !== $emailkit_template_type) {
+                $this->deactivateTemplateTypes($emailkit_template_type);
+            }
             update_post_meta($post_id, 'emailkit_template_status', 'Active');
         } else {
             update_post_meta($post_id, 'emailkit_template_status', 'Inactive');
         }
 
-        global $wpdb;
+        // Keep the post title in sync with the template title field.
+        // Guarded: on saves that do not post this field (quick edit, bulk edit,
+        // REST or programmatic updates) the title must be left untouched.
+        if (isset($_POST['emailkit_template_title'])) {
 
-        $new_title = sanitize_text_field(wp_unslash($_POST['emailkit_template_title']));
+            global $wpdb;
 
-        $wpdb->update(
-            $wpdb->posts,
-            array('post_title' => $new_title),
-            array('ID' => $post_id),
-            array('%s'),
-            array('%d')
-        );
+            $new_title = sanitize_text_field(wp_unslash($_POST['emailkit_template_title']));
+
+            $wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- wp_update_post() cannot be used here: it would re-enter this save_post handler. Updates one row by primary key with $wpdb->update() placeholders, and post caches are cleaned by the surrounding save_post flow.
+                $wpdb->posts,
+                array('post_title' => $new_title),
+                array('ID' => $post_id),
+                array('%s'),
+                array('%d')
+            );
+        }
     }
     public function deactivateTemplateTypes($type)
     {
 
         $query = array(
             'post_type' => 'emailkit',
-            'meta_query' => array(
+            'meta_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Finds the active template of the same type so it can be deactivated when another is activated; status is stored only as post meta.
                 array(
                     'key' => 'emailkit_template_type',
                     'value' => $type,

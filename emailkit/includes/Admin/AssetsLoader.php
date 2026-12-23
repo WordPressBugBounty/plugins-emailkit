@@ -21,7 +21,7 @@ class AssetsLoader
             
         
             
-            do_action('before_emailkit_asset_load', $screen);
+            do_action('emailkit/before_asset_load', $screen);
             wp_enqueue_script("emailkit-admin-status-js" , EMAILKIT_URL . 'assets/admin/js/Status.js' , ['jquery'], EMAILKIT_VERSION, true);
             wp_enqueue_style('emailkit-admin-status-style', EMAILKIT_URL . 'assets/admin/css/status.css', [], EMAILKIT_VERSION);
 
@@ -47,7 +47,7 @@ class AssetsLoader
                     'rest_nonce' => wp_create_nonce('wp_rest')
                 )
             );
-            do_action('after_emailkit_asset_load', $screen);
+            do_action('emailkit/after_asset_load', $screen);
 
         }
     }

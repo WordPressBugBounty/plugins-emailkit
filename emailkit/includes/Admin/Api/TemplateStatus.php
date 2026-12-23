@@ -81,7 +81,7 @@ class TemplateStatus {
 
         $query = array(
             'post_type' => 'emailkit',
-            'meta_query' => array(
+            'meta_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Finds the currently active template for an email type by its status meta before switching templates.
                 array(
                     'key' => 'emailkit_template_type',
                     'value' => $type,

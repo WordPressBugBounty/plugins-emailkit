@@ -8,7 +8,23 @@ defined( 'ABSPATH' ) || exit;
 Class TemplateList{
     const  EMAILKIT_URL_TEMAPLTE_DIR = EMAILKIT_DIR. "includes/";
     const EMAILKIT_URL_TEMAPLTE_URL = EMAILKIT_URL. "includes/";
-    const EMAILKIT_TEMAPLTE_DIR_PRO = EMAILKITPRO_DIR. "includes/";
+    /**
+     * Resolve a Pro template file path.
+     *
+     * Returns an empty string unless EmailKit Pro is both active and loaded,
+     * so the free plugin never reads EMAILKITPRO_DIR before Pro defines it.
+     *
+     * @param string $relative_path Path relative to the Pro includes/ directory.
+     * @return string
+     */
+    public static function pro_template_file($relative_path)
+    {
+        if (!defined('EMAILKITPRO_DIR')) {
+            return '';
+        }
+
+        return EMAILKITPRO_DIR . 'includes/' . $relative_path;
+    }
    
 
     public static function get_templates(){
@@ -18,6 +34,7 @@ Class TemplateList{
 
             self::get_new_order_template(),
             self::get_cancelled_order_template(),
+            self::get_cancelled_order_template_customer(),
             self::get_failed_order_template(),
             self::get_failed_order_template_customer(),
             self::get_completed_order_template(),
@@ -85,7 +102,7 @@ Class TemplateList{
                 'template_title' => EmailLists::woocommerce_email(EmailLists::CANCELLED_ORDER),
                 'preview-thumb' => self::EMAILKIT_URL_TEMAPLTE_URL . 'templates/cancelled-order/thumbnail/style_01.png',
                 'demo-url'  => 'https://wpmet.com/',
-                'file' => is_plugin_active('emailkit-pro/emailkit-pro.php') ? self::EMAILKIT_TEMAPLTE_DIR_PRO . 'Templates/cancelled-order/1/content.json' :  ''
+                'file' => self::pro_template_file('Templates/cancelled-order/1/content.json')
             ],
             'template-25' => [
                 'id' => 24,
@@ -95,7 +112,7 @@ Class TemplateList{
                 'template_title' => EmailLists::woocommerce_email(EmailLists::CANCELLED_ORDER),
                 'preview-thumb' => self::EMAILKIT_URL_TEMAPLTE_URL . 'templates/cancelled-order/thumbnail/style_02.png',
                 'demo-url'  => 'https://wpmet.com/',
-                'file' => is_plugin_active('emailkit-pro/emailkit-pro.php') ? self::EMAILKIT_TEMAPLTE_DIR_PRO . 'Templates/cancelled-order/2/content.json' :  ''
+                'file' => self::pro_template_file('Templates/cancelled-order/2/content.json')
             ],
             'template-26' => [
                 'id' => 25,
@@ -105,7 +122,7 @@ Class TemplateList{
                 'template_title' => EmailLists::woocommerce_email(EmailLists::CANCELLED_ORDER),
                 'preview-thumb' => self::EMAILKIT_URL_TEMAPLTE_URL . 'templates/cancelled-order/thumbnail/style_03.png',
                 'demo-url'  => 'https://wpmet.com/',
-                'file' => is_plugin_active('emailkit-pro/emailkit-pro.php') ? self::EMAILKIT_TEMAPLTE_DIR_PRO . 'Templates/cancelled-order/3/content.json' :  ''
+                'file' => self::pro_template_file('Templates/cancelled-order/3/content.json')
             ],
             'template-27' => [
                 'id' => 26,
@@ -115,7 +132,7 @@ Class TemplateList{
                 'template_title' => EmailLists::woocommerce_email(EmailLists::CANCELLED_ORDER),
                 'preview-thumb' => self::EMAILKIT_URL_TEMAPLTE_URL . 'templates/cancelled-order/thumbnail/style_04.png',
                 'demo-url'  => 'https://wpmet.com/',
-                'file' => is_plugin_active('emailkit-pro/emailkit-pro.php') ? self::EMAILKIT_TEMAPLTE_DIR_PRO . 'Templates/cancelled-order/4/content.json' :  ''
+                'file' => self::pro_template_file('Templates/cancelled-order/4/content.json')
             ],
             'template-28' => [
                 'id' => 27,
@@ -125,9 +142,25 @@ Class TemplateList{
                 'template_title' => EmailLists::woocommerce_email(EmailLists::CANCELLED_ORDER),
                 'preview-thumb' => self::EMAILKIT_URL_TEMAPLTE_URL . 'templates/cancelled-order/thumbnail/style_05.png',
                 'demo-url'  => 'https://wpmet.com/',
-                'file' => is_plugin_active('emailkit-pro/emailkit-pro.php') ? self::EMAILKIT_TEMAPLTE_DIR_PRO . 'Templates/cancelled-order/5/content.json' :  ''
+                'file' => self::pro_template_file('Templates/cancelled-order/5/content.json')
             ],
             
+        ];
+    }
+
+    public static function get_cancelled_order_template_customer(){
+
+        return [
+            'template-41' => [
+                'id' => 40,
+                'package' => 'free',
+                'mail_type' => 'woocommerce',
+                'title' => EmailLists::CANCELLED_ORDER_CUSTOMER,
+                'template_title' => EmailLists::woocommerce_email(EmailLists::CANCELLED_ORDER_CUSTOMER),
+                'preview-thumb' => self::EMAILKIT_URL_TEMAPLTE_URL . 'templates/cancelled-order-customer/1/preview-thumb.svg',
+                'demo-url'  => 'https://wpmet.com/',
+                'file' => self::EMAILKIT_URL_TEMAPLTE_DIR . 'templates/cancelled-order-customer/1/content.json',
+            ],
         ];
     }
 
@@ -204,7 +237,7 @@ Class TemplateList{
                 'template_title' => EmailLists::woocommerce_email(EmailLists::PROCESSING_ORDER),
                 'preview-thumb' => self::EMAILKIT_URL_TEMAPLTE_URL . 'templates/processing-order/thumbnail/style_01.png',
                 'demo-url'  => 'https://wpmet.com/',
-                'file' => is_plugin_active('emailkit-pro/emailkit-pro.php') ? self::EMAILKIT_TEMAPLTE_DIR_PRO . 'Templates/processing-order/1/content.json' :  ''
+                'file' => self::pro_template_file('Templates/processing-order/1/content.json')
             ],
 
             'template-20' => [
@@ -215,7 +248,7 @@ Class TemplateList{
                 'template_title' => EmailLists::woocommerce_email(EmailLists::PROCESSING_ORDER),
                 'preview-thumb' => self::EMAILKIT_URL_TEMAPLTE_URL . 'templates/processing-order/thumbnail/style_02.png',
                 'demo-url'  => 'https://wpmet.com/',
-                'file' => is_plugin_active('emailkit-pro/emailkit-pro.php') ? self::EMAILKIT_TEMAPLTE_DIR_PRO . 'Templates/processing-order/2/content.json' :  ''
+                'file' => self::pro_template_file('Templates/processing-order/2/content.json')
             ],
 
             'template-21' => [
@@ -226,7 +259,7 @@ Class TemplateList{
                 'template_title' => EmailLists::woocommerce_email(EmailLists::PROCESSING_ORDER),
                 'preview-thumb' => self::EMAILKIT_URL_TEMAPLTE_URL . 'templates/processing-order/thumbnail/style_03.png',
                 'demo-url'  => 'https://wpmet.com/',
-                'file' => is_plugin_active('emailkit-pro/emailkit-pro.php') ? self::EMAILKIT_TEMAPLTE_DIR_PRO . 'Templates/processing-order/3/content.json' :  ''
+                'file' => self::pro_template_file('Templates/processing-order/3/content.json')
             ],
             'template-22' => [
                 'id' => 21,
@@ -236,7 +269,7 @@ Class TemplateList{
                 'template_title' => EmailLists::woocommerce_email(EmailLists::PROCESSING_ORDER),
                 'preview-thumb' => self::EMAILKIT_URL_TEMAPLTE_URL . 'templates/processing-order/thumbnail/style_04.png',
                 'demo-url'  => 'https://wpmet.com/',
-                'file' => is_plugin_active('emailkit-pro/emailkit-pro.php') ? self::EMAILKIT_TEMAPLTE_DIR_PRO . 'Templates/processing-order/4/content.json' :  ''
+                'file' => self::pro_template_file('Templates/processing-order/4/content.json')
             ],
             'template-23' => [
                 'id' => 22,
@@ -246,7 +279,7 @@ Class TemplateList{
                 'template_title' => EmailLists::woocommerce_email(EmailLists::PROCESSING_ORDER),
                 'preview-thumb' => self::EMAILKIT_URL_TEMAPLTE_URL . 'templates/processing-order/thumbnail/style_05.png',
                 'demo-url'  => 'https://wpmet.com/',
-                'file' => is_plugin_active('emailkit-pro/emailkit-pro.php') ? self::EMAILKIT_TEMAPLTE_DIR_PRO . 'Templates/processing-order/5/content.json' :  ''
+                'file' => self::pro_template_file('Templates/processing-order/5/content.json')
             ],
         ];
     }
@@ -343,7 +376,7 @@ Class TemplateList{
                 'template_title' => EmailLists::woocommerce_email(EmailLists::NEW_ACCOUNT),
                 'preview-thumb' =>  self::EMAILKIT_URL_TEMAPLTE_URL . 'templates/wc-new-account/thumbnail/style_01.png',
                 'demo-url'  => 'https://wpmet.com/',
-                'file' => is_plugin_active('emailkit-pro/emailkit-pro.php') ? self::EMAILKIT_TEMAPLTE_DIR_PRO . 'Templates/wc-new-account/1/content.json' :  ''
+                'file' => self::pro_template_file('Templates/wc-new-account/1/content.json')
             ],
 
             'template-30' => [
@@ -354,7 +387,7 @@ Class TemplateList{
                 'template_title' => EmailLists::woocommerce_email(EmailLists::NEW_ACCOUNT),
                 'preview-thumb' =>  self::EMAILKIT_URL_TEMAPLTE_URL . 'templates/wc-new-account/thumbnail/style_02.png',
                 'demo-url'  => 'https://wpmet.com/',
-                'file' => is_plugin_active('emailkit-pro/emailkit-pro.php') ? self::EMAILKIT_TEMAPLTE_DIR_PRO . 'Templates/wc-new-account/2/content.json' :  ''
+                'file' => self::pro_template_file('Templates/wc-new-account/2/content.json')
             ],
 
             'template-31' => [
@@ -365,7 +398,7 @@ Class TemplateList{
                 'template_title' => EmailLists::woocommerce_email(EmailLists::NEW_ACCOUNT),
                 'preview-thumb' =>  self::EMAILKIT_URL_TEMAPLTE_URL . 'templates/wc-new-account/thumbnail/style_03.png',
                 'demo-url'  => 'https://wpmet.com/',
-                'file' => is_plugin_active('emailkit-pro/emailkit-pro.php') ? self::EMAILKIT_TEMAPLTE_DIR_PRO . 'Templates/wc-new-account/3/content.json' :  ''
+                'file' => self::pro_template_file('Templates/wc-new-account/3/content.json')
             ],
 
             'template-32' => [
@@ -376,7 +409,7 @@ Class TemplateList{
                 'template_title' => EmailLists::woocommerce_email(EmailLists::NEW_ACCOUNT),
                 'preview-thumb' =>  self::EMAILKIT_URL_TEMAPLTE_URL . 'templates/wc-new-account/thumbnail/style_04.png',
                 'demo-url'  => 'https://wpmet.com/',
-                'file' => is_plugin_active('emailkit-pro/emailkit-pro.php') ? self::EMAILKIT_TEMAPLTE_DIR_PRO . 'Templates/wc-new-account/4/content.json' :  ''
+                'file' => self::pro_template_file('Templates/wc-new-account/4/content.json')
             ],
 
             'template-33' => [
@@ -387,7 +420,7 @@ Class TemplateList{
                 'template_title' => EmailLists::woocommerce_email(EmailLists::NEW_ACCOUNT),
                 'preview-thumb' =>  self::EMAILKIT_URL_TEMAPLTE_URL . 'templates/wc-new-account/thumbnail/style_05.png',
                 'demo-url'  => 'https://wpmet.com/',
-                'file' => is_plugin_active('emailkit-pro/emailkit-pro.php') ? self::EMAILKIT_TEMAPLTE_DIR_PRO . 'Templates/wc-new-account/5/content.json' :  ''
+                'file' => self::pro_template_file('Templates/wc-new-account/5/content.json')
             ],
             
         ];
@@ -522,7 +555,7 @@ Class TemplateList{
                 'template_title' =>  EmailLists::wordpress_email(EmailLists::WP_NEW_REGISTER),
                 'preview-thumb' =>  self::EMAILKIT_URL_TEMAPLTE_URL . 'templates/wp-new-register/thumbnail/style_01.png',
                 'demo-url'  => 'https://wpmet.com/',
-                'file' => is_plugin_active('emailkit-pro/emailkit-pro.php') ? self::EMAILKIT_TEMAPLTE_DIR_PRO . 'Templates/wp-new-register/1/content.json' :  ''
+                'file' => self::pro_template_file('Templates/wp-new-register/1/content.json')
             ],
 
             'template-35' => [
@@ -533,7 +566,7 @@ Class TemplateList{
                 'template_title' =>  EmailLists::wordpress_email(EmailLists::WP_NEW_REGISTER),
                 'preview-thumb' =>  self::EMAILKIT_URL_TEMAPLTE_URL . 'templates/wp-new-register/thumbnail/style_02.png',
                 'demo-url'  => 'https://wpmet.com/',
-                'file' => is_plugin_active('emailkit-pro/emailkit-pro.php') ? self::EMAILKIT_TEMAPLTE_DIR_PRO . 'Templates/wp-new-register/2/content.json' :  ''
+                'file' => self::pro_template_file('Templates/wp-new-register/2/content.json')
             ],
 
             'template-36' => [
@@ -544,7 +577,7 @@ Class TemplateList{
                 'template_title' =>  EmailLists::wordpress_email(EmailLists::WP_NEW_REGISTER),
                 'preview-thumb' =>  self::EMAILKIT_URL_TEMAPLTE_URL . 'templates/wp-new-register/thumbnail/style_03.png',
                 'demo-url'  => 'https://wpmet.com/',
-                'file' => is_plugin_active('emailkit-pro/emailkit-pro.php') ? self::EMAILKIT_TEMAPLTE_DIR_PRO . 'Templates/wp-new-register/3/content.json' :  ''
+                'file' => self::pro_template_file('Templates/wp-new-register/3/content.json')
             ],
 
             'template-37' => [
@@ -555,7 +588,7 @@ Class TemplateList{
                 'template_title' =>  EmailLists::wordpress_email(EmailLists::WP_NEW_REGISTER),
                 'preview-thumb' =>  self::EMAILKIT_URL_TEMAPLTE_URL . 'templates/wp-new-register/thumbnail/style_04.png',
                 'demo-url'  => 'https://wpmet.com/',
-                'file' => is_plugin_active('emailkit-pro/emailkit-pro.php') ? self::EMAILKIT_TEMAPLTE_DIR_PRO . 'Templates/wp-new-register/4/content.json' :  ''
+                'file' => self::pro_template_file('Templates/wp-new-register/4/content.json')
             ],
 
             'template-38' => [
@@ -566,7 +599,7 @@ Class TemplateList{
                 'template_title' =>  EmailLists::wordpress_email(EmailLists::WP_NEW_REGISTER),
                 'preview-thumb' =>  self::EMAILKIT_URL_TEMAPLTE_URL . 'templates/wp-new-register/thumbnail/style_05.png',
                 'demo-url'  => 'https://wpmet.com/',
-                'file' => is_plugin_active('emailkit-pro/emailkit-pro.php') ? self::EMAILKIT_TEMAPLTE_DIR_PRO . 'Templates/wp-new-register/5/content.json' :  ''
+                'file' => self::pro_template_file('Templates/wp-new-register/5/content.json')
             ],
             
         ];

@@ -1,3 +1,8 @@
+<?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly.
+}
+?>
 <div class="emailkit-onboard-main-header">
     <img class="emailkit-onboard-main-header--thumb" src="<?php echo esc_url(self::get_url()); ?>assets/images/congrats-shape.png" alt="">
     <h1 class="emailkit-onboard-main-header--title"><strong><?php echo esc_html__('Congratulations!', 'emailkit'); ?></strong></h1>

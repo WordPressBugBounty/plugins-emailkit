@@ -16,7 +16,7 @@ class AssetConflictManager
 
     public function __construct()
     {
-       add_action('before_emailkit_asset_load', [$this, 'dequeue_scripts']);
+       add_action('emailkit/before_asset_load', [$this, 'dequeue_scripts']);
     }
 
     public function dequeue_scripts(){

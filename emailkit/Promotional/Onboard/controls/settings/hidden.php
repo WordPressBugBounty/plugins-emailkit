@@ -1,3 +1,8 @@
+<?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly.
+}
+?>
 <input
 	type="hidden"
 	id="emailkit-admin-option-hidden<?php echo esc_attr(self::strify($name)); ?>"

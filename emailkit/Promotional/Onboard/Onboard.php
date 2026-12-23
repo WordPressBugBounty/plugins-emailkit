@@ -81,8 +81,7 @@ class Onboard {
 					'contact_list_id' => Onboard::CONTACT_LIST_ID,
 				];
 
-				$response = PluginDataSender::instance()->sendAutomizyData( 'email-subscribe', $data);
-				Util::emailkit_content_renderer(print_r($response));
+				PluginDataSender::instance()->sendAutomizyData( 'email-subscribe', $data);
 				exit;
 			}
 		}

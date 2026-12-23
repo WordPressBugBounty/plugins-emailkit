@@ -1,3 +1,8 @@
+<?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly.
+}
+?>
 <div class="attr-input attr-input-radio emailkit-admin-input-radio <?php echo esc_attr($class); ?>">
     <div class="emailkit-admin-input-switch emailkit-admin-card-shadow attr-card-body">
         <input <?php echo esc_attr($options['checked'] === true ? 'checked' : ''); ?> 
@@ -8,8 +13,8 @@
 
             <?php 
             if(isset($attr)){
-                foreach($attr as $k => $v){
-                    echo esc_attr("$k='$v'");
+                foreach($attr as $emailkit_attr_key => $emailkit_attr_val){
+                    echo esc_attr( $emailkit_attr_key ) . "='" . esc_attr( $emailkit_attr_val ) . "' ";
                 }
             }
             ?>
